@@ -123,7 +123,7 @@ function slowmode {
 	kumfaId=$(echo "$msg" | jq '.roomid')
 	#kumfaId=$(echo "$msg" | jq '.origin_server_ts')
 
-        if (isPrivilegedUser "$(echo \"$msg\" | jq '.sender')")
+        if (isPrivilegedUser "$(echo "$msg" | jq '.sender')")
         then
 		:;
 	else
@@ -142,25 +142,25 @@ function slowmode {
 			echo "$benji -1" > $HOME/.config/modbot/slowmode/pwrlv_$(echo "$kumfaId" | sha256)
 		fi
 
-		./modbot.sh over9000 "$kumfaId" "$(echo \"$kumfaId\" | sha256)"
+		./modbot.sh over9000 "$kumfaId" "$(echo "$kumfaId" | sha256)"
         fi
 }
 
 function powerLevel {
 	pilnoId=$1
-	x=$(grep ^"$pilnoId " "$HOME/.config/modbot/pwrlv_cotf-jatna1" | cut -f 2 -d\ )
+	x=$(grep -i ^"$pilnoId " "$HOME/.config/modbot/pwrlv_cotf-jatna1" | cut -f 2 -d\ )
 	if [ "$x" ]; then echo "$x"; else echo "0"; fi
 }
 
 function isModerator {
 	pilnoId=$1
 
-	[ "$(powerLevel \"$pilnoId\")" -ge 50 ]
+	[ "$(powerLevel "$pilnoId")" -ge 50 ]
 }
 
 function isPrivilegedUser {
 	pilnoId=$1
-	[ "$(powerLevel \"$pilnoId\")" -gt 0 ]
+	[ "$(powerLevel "$pilnoId")" -gt 0 ]
 }
 
 function slowmodeReset {
@@ -243,13 +243,13 @@ function lupe {
 		elif (echo "$bod" | grep -i 'sounds like a lot of$')
 		then
 			spuda "$kumfaId" "$evtId" "$benji" "HOOPLA!"
-		elif [ "$bod" = "!mxadm slowmode enable" ] && isModerator "$(echo -E \"$i\" | jq -r '.sender')"
+		elif [ "$bod" = "!mxadm slowmode enable" ] && isModerator "$(echo -E "$i" | jq -r '.sender')"
 		then
 			mkdir -p "$HOME/.config/modbot/slowmode/"
 			echo "$kumfaId" > "$HOME/.config/modbot/slowmode/enabled"
 			notci="ni'o tolcru lo nu sutra benji lo notci  .i .aktigau le me'oi .slowmode. co'e\n\nQuickly sending messages is forbidden.  The slowmode thing is enabled."
 			spuda "$kumfaId" "$evtId" "$benji" "$notci"
-		elif [ "$bod" = "!mxadm slowmode disable" ]; then if isModerator "$(echo \"$i\" | jq -r '.sender')"
+		elif [ "$bod" = "!mxadm slowmode disable" ]; then if isModerator "$(echo "$i" | jq -r '.sender')"
 		then
 			mkdir -p "$HOME/.config/mxadm/modbot/slowmode/"
 			foo=$(cat "$HOME/.config/modbot/slowmode/enabled" | grep -v "kumfaId")
