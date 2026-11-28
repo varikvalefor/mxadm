@@ -2,6 +2,7 @@ module BardaOp where
 
 import JicmuTypes (MXID, ErrorCode, Notci, NotciId);
 import CmaluOp (CmaluOp);
+importt Data.Either (Either);
 
 data TicketKlesi
   = VerifyTik
@@ -20,9 +21,10 @@ data BardaOpP = BardaOpP {
 };
 
 data OpQueue = [CmaluOp];
+data Desync = [CmaluOp];
 
-queue :: BardaOpP -> OpQueue;
+queue :: BardaOpP -> [Either Desync OpQueue];
 queue = _;
 
-exec :: BardaOpP -> IO (Maybe ErrorCode);
+exec :: Either Desync BardaOpP -> IO (Maybe ErrorCode);
 exec = _;
