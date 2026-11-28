@@ -1,6 +1,6 @@
 module BardaOp where
 
-import JicmuTypes (MXID, ErrorCode, Notci, NotciId);
+import JicmuTypes (MXID, ErrorCode, Notci, NotciId, TkrState);
 import CmaluOp (CmaluOp);
 import Data.Either (Either, Right, either);
 

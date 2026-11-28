@@ -1,6 +1,6 @@
 module CmaluOp where
 
-import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode);
+import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode, TkrState);
 
 data CmaluOp = Benji Notci KumfaId [MXID]
              | Invite MXID KumfaId;

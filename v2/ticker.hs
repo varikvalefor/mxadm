@@ -2,7 +2,7 @@
 -- .i la .varik. na birti
 
 import BardaOp (BardaOpP, exec);
-import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode);
+import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode, TkrState);
 import Control.Concurrent (threadDelay);
 
 retrieve :: TkrState -> IO [BardaOpP];
