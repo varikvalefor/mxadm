@@ -11,6 +11,7 @@ data TicketKlesi
 
 data BardaOp = Ticket MXID TicketKlesi
              | Ban MXID String -- krinu
+             | Kick MXID String -- krinu
              | Verify MXID
              | Help;
 
