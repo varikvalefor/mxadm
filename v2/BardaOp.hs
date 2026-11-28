@@ -2,7 +2,7 @@ module BardaOp where
 
 import JicmuTypes (MXID, ErrorCode, Notci, NotciId);
 import CmaluOp (CmaluOp);
-import Data.Either (Either);
+import Data.Either (Either, Right);
 
 data TicketKlesi
   = VerifyTik
@@ -27,4 +27,4 @@ queue :: BardaOpP -> Either Desync OpQueue;
 queue = _;
 
 exec :: Either Desync BardaOpP -> IO (Maybe ErrorCode);
-exec = Data.Either.either (map $ exec . Data.Either.Right) _;
+exec = Data.Either.either (map $ exec . Right) _;
