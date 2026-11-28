@@ -8,3 +8,6 @@ data ErrorCode = ErrGeneric String;
 
 data Notci = Notci {
 };
+
+data TkrState = TkrState {
+}

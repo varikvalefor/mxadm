@@ -5,8 +5,8 @@ import BardaOp (BardaOpP, exec);
 import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode);
 import Control.Concurrent (threadDelay);
 
-retrieve :: IO [BardaOpP];
+retrieve :: TkrState -> IO [BardaOpP];
 retrieve = _;
 
 main :: IO ();
-main = retrieve >>= maybe main _ . _ . sequence . mapM_ exec >> threadDelay 30000 >> main;
+main = retrieve _ >>= maybe main _ . _ . sequence . mapM_ exec >> threadDelay 30000 >> main;
