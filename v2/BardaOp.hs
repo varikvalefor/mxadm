@@ -23,7 +23,7 @@ data BardaOpP = BardaOpP {
 data OpQueue = [CmaluOp];
 data Desync = [CmaluOp];
 
-queue :: BardaOpP -> [Either Desync OpQueue];
+queue :: BardaOpP -> Either Desync OpQueue;
 queue = _;
 
 exec :: Either Desync BardaOpP -> IO (Maybe ErrorCode);
