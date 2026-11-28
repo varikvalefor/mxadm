@@ -8,5 +8,8 @@ import Control.Concurrent (threadDelay);
 retrieve :: TkrState -> IO [BardaOpP];
 retrieve = _;
 
+lupe :: TkrState -> IO ();
+lupe t = retrieve t >>= maybe (tkr t) . _ . sequence . mapM_ exec >> threadDelay 30000 >> main;
+
 main :: IO ();
-main = retrieve _ >>= maybe main _ . _ . sequence . mapM_ exec >> threadDelay 30000 >> main;
+main = lupe =<< _;
