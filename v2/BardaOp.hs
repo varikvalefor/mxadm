@@ -32,7 +32,7 @@ queue :: BardaOpP -> Either Desync OpQueue;
 queue = _;
 
 exec' :: TkrState -> Either Desync OpQueue -> IO (Maybe ErrorCode);
-exec' t = either (map $ exec . Right) _;
+exec' t = either (map $ exec' . Right) _;
 
 exec :: TkrState -> BardaOpP -> IO (Maybe ErrorCode);
 exec t = exec' t . queue;
