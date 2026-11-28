@@ -5,8 +5,6 @@ import BardaOp (BardaOpP, exec);
 import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode);
 import Control.Concurrent (threadDelay);
 
-data CmaluOp = Benji Notci KumfaId [MXID];
-
 retrieve :: IO [BardaOpP];
 retrieve = _;
 
