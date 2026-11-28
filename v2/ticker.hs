@@ -1,5 +1,6 @@
 type MXID = String;
 type NotciId = String;
+type KumfaId = String;
 
 data TicketKlesi
   = VerifyTik
@@ -19,6 +20,8 @@ data BardaOpP = BardaOpP {
   cpedu :: MXID,
   cpeduNotci :: NotciId
 };
+
+data CmaluOp = Benji Notci KumfaId [MXID];
 
 main :: IO ();
 main = _;
