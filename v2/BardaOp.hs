@@ -15,6 +15,7 @@ data BardaOp
   | Ban MXID String -- krinu
   | Kick MXID String -- krinu
   | Verify MXID
+  | Hoot
   | Help;
 
 data BardaOpP = BardaOpP {
