@@ -1,9 +1,13 @@
 -- ni'o cipra
 -- .i la .varik. na birti
 
+import Control.Concurrent (threadDelay);
+
 type MXID = String;
 type NotciId = String;
 type KumfaId = String;
+
+data ErrorCode = ErrGeneric String;
 
 data TicketKlesi
   = VerifyTik
@@ -26,5 +30,11 @@ data BardaOpP = BardaOpP {
 
 data CmaluOp = Benji Notci KumfaId [MXID];
 
+retrieve :: IO [BardaOpP];
+retrieve = _;
+
+exec :: BardaOpP -> IO (Maybe ErrorCode);
+exec = _;
+
 main :: IO ();
-main = _;
+main = retrieve >>= _ . sequence . mapM_ exec >> threadDelay 30000 >> main;
