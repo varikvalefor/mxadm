@@ -37,7 +37,7 @@ queue theOp = case op theOp of {
   Hoot -> _;
   Thanks -> _;
   Help -> _;
-}
+};
 
 exec' :: TkrState -> Either Desync OpQueue -> IO (Maybe ErrorCode);
 exec' t = either (_ . map (exec' t . Right . (:[]))) _
