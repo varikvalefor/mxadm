@@ -7,6 +7,7 @@ import Data.Either (Either, Right, either);
 data TicketKlesi
   = VerifyTik
   | ModeratorTik
+  | IncidentTik
   | TestTik;
 
 data BardaOp
