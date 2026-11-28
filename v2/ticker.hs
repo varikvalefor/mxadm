@@ -1,3 +1,6 @@
+-- ni'o cipra
+-- .i la .varik. na birti
+
 type MXID = String;
 type NotciId = String;
 type KumfaId = String;
