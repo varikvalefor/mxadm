@@ -6,6 +6,9 @@ data TicketKlesi
   | ModeratorTik
   | TestTik;
 
+data Notci = Notci {
+};
+
 data BardaOp = Ticket MXID TicketKlesi
              | Ban MXID
              | Verify MXID
