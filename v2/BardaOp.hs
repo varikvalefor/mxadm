@@ -29,7 +29,15 @@ type OpQueue = [CmaluOp];
 type Desync = [CmaluOp];
 
 queue :: BardaOpP -> Either Desync OpQueue;
-queue = _;
+queue theOp = case op theOp of {
+  Ticket p k -> _;
+  Ban p k -> _;
+  Kick p k -> _;
+  Verify p -> _;
+  Hoot -> _;
+  Thanks -> _;
+  Help -> _;
+}
 
 exec' :: TkrState -> Either Desync OpQueue -> IO (Maybe ErrorCode);
 exec' t = either (_ . map (exec' t . Right . (:[]))) _;
