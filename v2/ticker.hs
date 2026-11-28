@@ -1,9 +1,9 @@
 type MXID = String;
 
 data TicketKlesi
-  = Verify
-  | Moderator
-  | Test;
+  = VerifyTik
+  | ModeratorTik
+  | TestTik;
 
 data BardaOp = Ticket MXID TicketKlesi
              | Ban MXID
