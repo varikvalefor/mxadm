@@ -27,5 +27,4 @@ queue :: BardaOpP -> [Either Desync OpQueue];
 queue = _;
 
 exec :: Either Desync BardaOpP -> IO (Maybe ErrorCode);
-exec (Either.left d) = map exec d;
-exec (Either.right bop) = _;
+exec = Data.Either.either (map exec) _;
