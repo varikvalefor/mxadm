@@ -25,8 +25,8 @@ data BardaOpP = BardaOpP {
   cpeduNotci :: NotciId
 };
 
-data OpQueue = [CmaluOp];
-data Desync = [CmaluOp];
+type OpQueue = [CmaluOp];
+type Desync = [CmaluOp];
 
 queue :: BardaOpP -> Either Desync OpQueue;
 queue = _;
