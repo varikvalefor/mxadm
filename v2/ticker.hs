@@ -14,4 +14,4 @@ exec :: BardaOpP -> IO (Maybe ErrorCode);
 exec = _;
 
 main :: IO ();
-main = retrieve >>= _ . sequence . mapM_ exec >> threadDelay 30000 >> main;
+main = retrieve >>= maybe main _ . _ . sequence . mapM_ exec >> threadDelay 30000 >> main;
