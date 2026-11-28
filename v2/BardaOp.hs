@@ -2,7 +2,7 @@ module BardaOp where
 
 import JicmuTypes (MXID, ErrorCode, Notci, NotciId);
 import CmaluOp (CmaluOp);
-importt Data.Either (Either);
+import Data.Either (Either);
 
 data TicketKlesi
   = VerifyTik
