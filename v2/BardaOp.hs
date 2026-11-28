@@ -1,6 +1,7 @@
 module BardaOp where
 
 import JicmuTypes (MXID, ErrorCode, Notci, NotciId);
+import CmaluOp (CmaluOp);
 
 data TicketKlesi
   = VerifyTik
@@ -17,6 +18,11 @@ data BardaOpP = BardaOpP {
   cpedu :: MXID,
   cpeduNotci :: NotciId
 };
+
+data OpQueue = [CmaluOp];
+
+queue :: BardaOpP -> OpQueue;
+queue = _;
 
 exec :: BardaOpP -> IO (Maybe ErrorCode);
 exec = _;
