@@ -16,6 +16,7 @@ data BardaOp
   | Kick MXID String -- krinu
   | Verify MXID
   | Hoot
+  | Thanks
   | Help;
 
 data BardaOpP = BardaOpP {
