@@ -28,3 +28,6 @@ queue = _;
 
 exec' :: Either Desync OpQueue -> IO (Maybe ErrorCode);
 exec' = either (map $ exec . Right) _;
+
+exec :: BardaOpP -> IO (Maybe ErrorCode);
+exec = exec' . queue;
