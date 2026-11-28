@@ -6,7 +6,7 @@ import Data.Aeson.TH;
 
 data Sync = Sync {
   rooms :: Rooms,
-  next_batch :: Maybe String
+  next_batch :: String
 }
 
 data Rooms = Rooms {

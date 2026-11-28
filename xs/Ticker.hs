@@ -22,20 +22,22 @@ import qualified Data.ByteString.Lazy.UTF8 as BSL;
 
 import qualified Data.ByteString.Char8 as B8;
 
+import System.Random;
+
 
 
 type FlibaC x = Either ErrorCode x;
 
 type HttpDanfu = FlibaC (Response B8.ByteString);
 
-type DanfuFancu = Cfg -> Msg -> HttpDanfu -> IO ();
+type DanfuFancu a = Cfg a -> Msg -> HttpDanfu -> IO (Maybe (Cfg a));
 
 
 
-data TFancu = TFancu {
+data TFancu a = TFancu {
   mapti :: Msg -> Bool,
-  cpedu :: Cfg -> Msg -> Request,
-  pensiPeha :: Maybe DanfuFancu
+  cpedu :: Cfg a -> Msg -> String -> Request,
+  pensiPeha :: Maybe (DanfuFancu a)
 };
 
 data ErrorCode = TolmaptiSync
@@ -51,39 +53,40 @@ data Msg = Msg {
   body :: Maybe String
 };
 
-data Cfg = Cfg {
-  rejgauCfg :: Cfg -> IO (),
+data Cfg a = Cfg {
+  rejgauCfg :: Cfg a -> IO (),
   milsniduCoDenpa :: Int,
   homeserverUri :: String,
   accessToken :: String,
   filterId :: Maybe String,
   since :: Maybe String,
-  fs :: [TFancu]
+  fs :: [TFancu a],
+  extra :: a
 };
 
 
 
 httpBS' :: Request -> IO HttpDanfu;
-httpBS' = fmap (\r -> f r $ getResponseStatusCode r) . httpBS
+httpBS' r = print r >> fmap (\r -> f r $ getResponseStatusCode r) (httpBS r)
   where
   {
     f :: Response B8.ByteString -> Int -> HttpDanfu;
-    f r c = if c `mod` 100 /= 2 then Left $ HttpErr (fromIntegral c) else Right r;
+    f r c = if c `div` 100 /= 2 then Left $ HttpErr (fromIntegral c) else Right r;
   };
 
-wAuth :: Cfg -> Request -> Request;
+wAuth :: Cfg a -> Request -> Request;
 wAuth c = addRequestHeader "Authorization" ckiku
   where
   {
     ckiku = B8.pack $ "Bearer " ++ accessToken c;
   };
 
-httpBSc :: Cfg -> Request -> IO HttpDanfu;
+httpBSc :: Cfg a -> Request -> IO HttpDanfu;
 httpBSc c = httpBS' . wAuth c;
 
 -- mx. endpoint
 -- "the destination"
-mxEndpoint :: Cfg
+mxEndpoint :: Cfg a
            -> String
            -> B8.ByteString
            -> BSL.ByteString
@@ -98,7 +101,7 @@ mxEndpoint c u r b k = fmap f $ parseRequest $ homeserverUri c ++ u
 
 
 
-sGenturfahi :: Cfg -> String -> FlibaC (Cfg, [Msg]);
+sGenturfahi :: Cfg a -> String -> FlibaC (Cfg a, [Msg]);
 sGenturfahi c = maybe srera (Right . selbehi) . d
   where
   {
@@ -106,7 +109,7 @@ sGenturfahi c = maybe srera (Right . selbehi) . d
   
     srera = Left TolmaptiSync;
   
-    selbehi :: Sync -> (Cfg, [Msg]);
+    --selbehi :: Sync -> (Cfg a, [Msg]);
     selbehi s = (c' , concatMap (\(k,x) -> map (f k) $ e x) $ j s)
       where
       {
@@ -122,25 +125,25 @@ sGenturfahi c = maybe srera (Right . selbehi) . d
           body = R.body $ R.xxcontent x
         };
   
-        c' = c {filterId = R.next_batch s};
+        c' = c {filterId = Just $ R.next_batch s};
       };
   };
 
-sync :: Cfg -> IO (FlibaC (Cfg, [Msg]));
+sync :: Cfg a -> IO (FlibaC (Cfg a, [Msg]));
 sync c = either Left (sGenturfahi c) <$> syncHttp
   where
   {
     syncHttp :: IO (FlibaC String);
     syncHttp = (maybe
                  (pure $ Left $ HttpErr 0)
-                 (fmap (fmap $ B8.unpack . getResponseBody) . httpBSc c)
+                 (fmap (fmap $ B8.unpack . getResponseBody) . httpBS')
                  r)
       where
       {
         r :: Maybe Request;
         r = (mxEndpoint
               c
-              ("/_matrix/client/v3/sync")
+              ("_matrix/client/v3/sync")
               "GET"
               ""
               (catMaybes
@@ -152,28 +155,35 @@ sync c = either Left (sGenturfahi c) <$> syncHttp
 
 
 
-doit :: Cfg -> Msg -> IO ();
+doit :: Cfg a -> Msg -> IO (Maybe (Cfg a));
 doit c m = case find (flip mapti m) $ fs c of
-  Nothing -> pure ()
-  Just x -> httpBS' (cpedu x c m) >>= ef' (pensiPeha x) c
+  Nothing -> pure Nothing
+  Just x -> cunso >>= \xc -> httpBS' (cpedu x c m xc) >>= ef' (pensiPeha x) c
   where
   {
-    ef' :: Maybe DanfuFancu -> Cfg -> HttpDanfu -> IO ();
+    cunso :: IO String;
+    cunso = fmap (map $ f . pred) $ replicateM 32 $ randomRIO (1,26*2)
+      where {
+        f :: Int -> Char;
+        f x = (!! x) $ ['A'..'Z'] ++ ['a'..'z'];
+      };
+
+    ef' :: Maybe (DanfuFancu a) -> Cfg a -> HttpDanfu -> IO (Maybe (Cfg a));
     ef' ef c = fromMaybe d ef c m
       where {
-        d _ _ = either print $ \_ -> pure ();
+        d _ _ = either (\x -> print x >> pure Nothing) $ \_ -> pure Nothing;
       };
   };
 
 
 
-ticker :: Cfg -> IO ();
+ticker :: Cfg a -> IO ();
 ticker c = sync c >>= either (\x -> print x >> ticker c) (uncurry lp)
   where
   {
-    lp :: Cfg -> [Msg] -> IO ();
-    lp c' m = mapM_ (doit c') m >>
-              rejgauCfg c' c' >>
-              threadDelay (milsniduCoDenpa c') >>
-              ticker c';
+    lp :: Cfg a -> [Msg] -> IO ();
+    lp c' (x:xs) = doit c x >>= maybe (lp c' xs) (flip lp xs);
+    lp c' [] = rejgauCfg c' c' >>
+               threadDelay (milsniduCoDenpa c') >>
+               ticker c';
   };

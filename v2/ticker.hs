@@ -7,7 +7,8 @@ data TicketKlesi
 
 data BardaOp = Ticket MXID TicketKlesi
              | Ban MXID
-             | Verify MXID;
+             | Verify MXID
+             | Help;
 
 main :: IO ();
 main = _;
