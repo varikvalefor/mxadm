@@ -26,5 +26,5 @@ data Desync = [CmaluOp];
 queue :: BardaOpP -> Either Desync OpQueue;
 queue = _;
 
-exec :: Either Desync OpQueue -> IO (Maybe ErrorCode);
-exec = either (map $ exec . Right) _;
+exec' :: Either Desync OpQueue -> IO (Maybe ErrorCode);
+exec' = either (map $ exec . Right) _;
