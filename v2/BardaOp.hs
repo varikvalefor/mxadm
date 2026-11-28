@@ -17,3 +17,6 @@ data BardaOpP = BardaOpP {
   cpedu :: MXID,
   cpeduNotci :: NotciId
 };
+
+exec :: BardaOpP -> IO (Maybe ErrorCode);
+exec = _;
