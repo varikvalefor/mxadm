@@ -43,9 +43,10 @@ queue theOp = case op theOp of {
 
 exec' :: TkrState -> Either Desync OpQueue -> IO (Maybe ErrorCode);
 exec' t = either (_ . map (exec' t . Right . (:[]))) _
-  where
-  cond :: [IO (Maybe ErrorCode)] -> IO (Maybe ErrorCode)
+  where {
+  cond :: [IO (Maybe ErrorCode)] -> IO (Maybe ErrorCode);
   cond = _;
+}
 
 exec :: TkrState -> BardaOpP -> IO (Maybe ErrorCode);
 exec t = exec' t . queue;
