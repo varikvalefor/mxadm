@@ -1,8 +1,8 @@
 module BardaOp where
 
-import JicmuTypes (MXID, ErrorCode, Notci, NotciId, TkrState);
 import CmaluOp (CmaluOp);
 import Data.Either (Either, either);
+import JicmuTypes (MXID, ErrorCode, Notci, NotciId, TkrState);
 
 data TicketKlesi
   = VerifyTik
