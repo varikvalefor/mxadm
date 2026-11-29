@@ -39,6 +39,7 @@ queue theOp = case op theOp of {
   Verify p -> _;
   Hoot -> _;
   Thanks -> _;
+  Brick -> _;
   Help -> _;
 };
 
