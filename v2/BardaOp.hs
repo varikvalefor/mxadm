@@ -35,6 +35,7 @@ queue theOp = case op theOp of {
   Ticket p k -> _;
   Ban p k -> _;
   Kick p k -> _;
+  Mute p k -> _;
   Verify p -> _;
   Hoot -> _;
   Thanks -> _;
