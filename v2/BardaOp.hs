@@ -17,6 +17,7 @@ data BardaOp
   | Verify MXID
   | Hoot
   | Thanks
+  | Brick
   | Help;
 
 data BardaOpP = BardaOpP {
