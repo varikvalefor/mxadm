@@ -10,7 +10,7 @@ data TicketKlesi
   | IncidentTik
   | TestTik;
 
-data BardaOp
+data SeCpedu
   = Ticket MXID TicketKlesi
   | Ban MXID String -- krinu
   | Kick MXID String -- krinu
@@ -22,7 +22,7 @@ data BardaOp
   | Help;
 
 data BardaOpP = BardaOpP {
-  op :: BardaOp,
+  op :: SeCpedu,
   cpedu :: MXID,
   cpeduNotci :: NotciId
 };
@@ -30,7 +30,7 @@ data BardaOpP = BardaOpP {
 type OpQueue = [CmaluOp];
 type Desync = [CmaluOp];
 
-queue :: BardaOpP -> Either Desync OpQueue;
+queue :: SeCpedu -> Either Desync OpQueue;
 queue theOp = case op theOp of {
   Ticket p k -> _;
   Ban p k -> _;
@@ -50,5 +50,5 @@ exec' t = either (cond . map (exec' t . Right . (:[]))) _
   cond = _;
 }
 
-exec :: TkrState -> BardaOpP -> IO (Maybe ErrorCode);
+exec :: TkrState -> SeCpedu -> IO (Maybe ErrorCode);
 exec t = exec' t . queue;
