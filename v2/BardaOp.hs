@@ -10,6 +10,8 @@ data TicketKlesi
   | IncidentTik
   | TestTik;
 
+-- | ni'o sa'u ro da poi ke'a ctaipe la'oi .SeCpedu. zo'u da sinxa lo
+-- te tcidu se cpedu pe'a je ke se benji be fu la'oi .Matrix.
 data SeCpedu
   = Ticket MXID TicketKlesi
   | Ban MXID String -- krinu
