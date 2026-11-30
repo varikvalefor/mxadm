@@ -14,7 +14,7 @@ data TicketKlesi
 -- te tcidu se cpedu pe'a je ke se benji be fu la'oi .Matrix.
 data SeCpedu =
   -- | .i la'o zoi. Ticket m k .zoi. mapti tu'a lo nu lo se judri be
-  -- la'oi .m. benji zoi zoi. !ticket `k` .zoi.
+  -- la'oi .m. benji zoi zoi. !mxadm ticket `k` .zoi.
   Ticket MXID TicketKlesi |
   Ban MXID String {- krinu -} |
   Kick MXID String {- krinu -} |
