@@ -16,6 +16,9 @@ data SeCpedu =
   -- | .i la'o zoi. Ticket m k .zoi. mapti tu'a lo nu lo se judri be
   -- la'oi .m. benji zoi zoi. !mxadm ticket `k` .zoi.
   Ticket MXID TicketKlesi |
+  -- | .i la'o zoi. @Ban m krinu@ .zoi. mapti tu'a lo konkatena be zoi
+  -- zoi. !mxadm yesreallyban .zoi. bei lo valsi bitmu lerfu bei la'oi
+  -- .@m@. bei lo valsi bitmu lerfu bei la'oi .krinu.
   Ban MXID String {- krinu -} |
   Kick MXID String {- krinu -} |
   Mute MXID |
