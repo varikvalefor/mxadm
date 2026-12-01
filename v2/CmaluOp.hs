@@ -2,6 +2,11 @@ module CmaluOp where
 
 import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode, TkrState);
 
+data CmaluOpP = CmaluOpP {
+  cmene :: String,
+  op :: CmaluOp
+};
+
 data CmaluOp
   = Benji Notci KumfaId [MXID]
   | Invite MXID KumfaId;
