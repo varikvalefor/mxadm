@@ -1,6 +1,6 @@
 module BardaOp where
 
-import CmaluOp (CmaluOp);
+import CmaluOp (CmaluOpP);
 import Data.Either (Either, either);
 import JicmuTypes (MXID, ErrorCode, Notci, NotciId, TkrState);
 
@@ -54,8 +54,8 @@ data BardaOpP = BardaOpP {
   cpeduNotci :: NotciId
 };
 
-type OpQueue = [CmaluOp];
-type Desync = [CmaluOp];
+type OpQueue = [CmaluOpP];
+type Desync = [CmaluOpP];
 
 queue :: SeCpedu -> Either Desync OpQueue;
 queue theOp = case op theOp of {
