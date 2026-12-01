@@ -15,6 +15,13 @@ data TicketKlesi
 data SeCpedu =
   -- | .i la'o zoi. Ticket m k .zoi. mapti tu'a lo nu lo se judri be
   -- la'oi .m. benji zoi zoi. !mxadm ticket `k` .zoi.
+  --
+  -- .i sa'u nai ru'e la'o zoi. @Ticket m k@ .zoi. jai rinka lo nu zbasu
+  -- ko'a goi lo me'oi .ticket. ke tavla kumfa je ke srana be ko'e goi
+  -- lo prenu je ke zukte be tu'a lo se judri be la'oi .@k... ge'u kei
+  -- je lo nu co'e ja vi'ecpe ko'e ko'a... kei je lo mapti stika pe'a be
+  -- ko'a... be'o noi ke'a srana zo'e je lo
+  -- mu'oi glibau. power level .glibau.
   Ticket MXID TicketKlesi |
   -- | .i la'o zoi. @Ban m krinu@ .zoi. mapti tu'a lo konkatena be zoi
   -- zoi. !mxadm yesreallyban .zoi. bei lo valsi bitmu lerfu bei la'oi
