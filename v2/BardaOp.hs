@@ -20,6 +20,9 @@ data SeCpedu =
   -- zoi. !mxadm yesreallyban .zoi. bei lo valsi bitmu lerfu bei la'oi
   -- .@m@. bei lo valsi bitmu lerfu bei la'oi .krinu.
   Ban MXID String |
+  -- | .i la'o zoi. @Kick m krinu@ .zoi. mapti tu'a lo konkatena be zoi
+  -- zoi. !mxadm yesreallykick .zoi. bei lo valsi bitmu lerfu bei la'oi
+  -- .@m@. bei lo valsi bitmu lerfu bei la'oi .krinu.
   Kick MXID String {- krinu -} |
   Mute MXID |
   Verify MXID |
