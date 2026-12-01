@@ -28,6 +28,11 @@ data SeCpedu =
   -- | .i la'o zoi. @Kick m krinu@ .zoi. mapti tu'a lo konkatena be zoi
   -- zoi. !mxadm yesreallykick .zoi. bei lo valsi bitmu lerfu bei la'oi
   -- .@m@. bei lo valsi bitmu lerfu bei la'oi .krinu.
+  --
+  -- .i sa'u nai ru'e la'o zoi. @Ban m krinu@ .zoi. jai rinka lo nu
+  -- vimcu pe'a lo se me'oi .MXID. lo ro tavla kumfa pe'a je ke se jai
+  -- .indika be lo gaftercu'a co'e... kei goi ko'a ge'u joi lo nu benji
+  -- zo'e pe la'oi .@krinu@.
   Kick MXID String |
   Mute MXID |
   Verify MXID |
