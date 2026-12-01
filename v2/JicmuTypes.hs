@@ -13,6 +13,8 @@ type KumfaId = String;
 
 data ErrorCode = ErrGeneric String;
 
+-- | ni'o la'oi .Notci. se ctaipe lo notci je ke se benji be fu
+-- la'oi .Matrix.
 data Notci = Notci {
 };
 
