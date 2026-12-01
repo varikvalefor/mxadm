@@ -20,7 +20,7 @@ data SeCpedu =
   -- zoi. !mxadm yesreallyban .zoi. bei lo valsi bitmu lerfu bei la'oi
   -- .@m@. bei lo valsi bitmu lerfu bei la'oi .krinu.
   -- 
-  -- .i la'o zoi. @Ban m krinu@ .zoi. jai rinka lo nu jostolcru lo se
+  -- .i sa'u nai ru'e la'o zoi. @Ban m krinu@ .zoi. jai rinka lo nu jostolcru lo se
   -- me'oi .MXID. lo ro tavla kumfa pe'a je ke se jai .indika be lo
   -- gaftercu'a co'e... kei goi ko'a ge'u joi lo nu benji zo'e pe
   -- la'oi .@krinu@.
