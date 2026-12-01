@@ -6,6 +6,9 @@ type MXID = String;
 
 -- | ni'o la'oi .NotciId. se ctaipe lo mu'oi glibau. event_id .glibau.
 type NotciId = String;
+
+-- | ni'o la'oi .KumfaId. se ctaipe lo judri be lo me'oi .Matrix. ke
+-- tavla kumfa pe'a
 type KumfaId = String;
 
 data ErrorCode = ErrGeneric String;
