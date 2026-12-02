@@ -70,7 +70,7 @@ data BardaOpP = BardaOpP {
 type OpQueue = [CmaluOpP];
 type Desync = [CmaluOpP];
 
-queue :: SeCpedu -> Either Desync OpQueue;
+queue :: BardaOpP -> Either Desync OpQueue;
 queue theOp = case op theOp of {
   Ticket p k -> _;
   Ban p k -> _;
@@ -90,5 +90,5 @@ exec' t = either (cond . map (exec' t . Right . (:[]))) _
   cond = _;
 }
 
-exec :: TkrState -> SeCpedu -> IO (Maybe ErrorCode);
+exec :: TkrState -> BardaOpP -> IO (Maybe ErrorCode);
 exec t = exec' t . queue;
