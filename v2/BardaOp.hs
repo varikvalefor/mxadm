@@ -41,6 +41,9 @@ data SeCpedu =
   -- .indika be lo gaftercu'a co'e... kei goi ko'a ge'u joi lo nu benji
   -- zo'e pe la'oi .@krinu@.
   Kick MXID String |
+  -- | ni'o va'o zo'e fa la'o zoi. @Mute m@ .zoi. jai rinka lo nu li
+  -- ni'u cu binxo pe'a lo ni lo se judri be la'oi .@m@. me'oi .Matrix.
+  -- vlipa
   Mute MXID |
   Verify MXID |
   Hoot |
