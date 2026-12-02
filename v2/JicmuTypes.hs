@@ -12,6 +12,7 @@ type NotciId = String;
 type KumfaId = String;
 
 data ErrorCode =
+  NaCurmi |
   ErrGeneric String;
 
 -- | ni'o la'oi .Notci. se ctaipe lo notci je ke se benji be fu
