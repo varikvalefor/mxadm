@@ -12,6 +12,7 @@ type NotciId = String;
 type KumfaId = String;
 
 data ErrorCode =
+  -- | .i mapti lo su'u to'e banzuka lo ka ce'u me'oi .Matrix. vlipa
   NaCurmi |
   ErrGeneric String;
 
