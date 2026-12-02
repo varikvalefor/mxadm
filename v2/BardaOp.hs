@@ -44,12 +44,17 @@ data SeCpedu =
   -- | ni'o va'o zo'e fa la'o zoi. @Mute m@ .zoi. jai rinka lo nu li
   -- ni'u cu binxo pe'a lo ni lo se judri be la'oi .@m@. me'oi .Matrix.
   -- vlipa
-  Mute MXID |
+  Mute MXID Bool |
   -- | ni'o va'o tu'a ko'a goi lo me'oi .ticket. ke tavla kumfa pe'a fa
-  -- la'o zoi. @Verify m@ .zoi. jai rinka lo nu vimcu pe'a ko'a lo liste
-  -- be lo'i na'e mulno ke me'oi .ticket. ke tavla kumfa pe'a kei je lo
-  -- nu benji lo vi'ecpe notci lo se judri be la'oi .@m@. kei je lo nu
-  -- tolcru lo nu la'oi .@m@. benji fi ko'a
+  -- la'o zoi. @Verify m makcu@ .zoi. jai rinka lo nu vimcu pe'a ko'a lo
+  -- liste be lo'i na'e mulno ke me'oi .ticket. ke tavla kumfa pe'a kei
+  -- je lo nu benji lo vi'ecpe notci lo se judri be la'oi .@m@. kei je
+  -- lo nu tolcru lo nu la'oi .@m@. benji fi ko'a
+  --
+  -- .i ga jonai ga je la'oi .@makcu@. du la'oi .'True'. gi ko'a goi
+  -- la'o zoi. @Verify m makcu@ .zoi. jai rinka lo nu benji lo vi'ecpe
+  -- notci pe lo makcu ke tavla kumfa pe'a gi ko'a jai rinka lo nu benji
+  -- lo vi'ecpe notci pe lo na'e makcu ke tavla kumfa pe'a
   Verify MXID |
   Hoot |
   Thanks |
