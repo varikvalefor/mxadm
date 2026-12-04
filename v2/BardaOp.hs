@@ -45,7 +45,7 @@ data SeCpedu =
   -- ni'u cu binxo pe'a lo ni lo se judri be la'oi .@m@. me'oi .Matrix.
   -- vlipa
   Mute MXID Bool |
-  -- | ni'o va'o tu'a ko'a goi lo me'oi .ticket. ke tavla kumfa pe'a fa
+  -- | .i va'o tu'a ko'a goi lo me'oi .ticket. ke tavla kumfa pe'a fa
   -- la'o zoi. @Verify m makcu@ .zoi. jai rinka lo nu vimcu pe'a ko'a lo
   -- liste be lo'i na'e mulno ke me'oi .ticket. ke tavla kumfa pe'a kei
   -- je lo nu benji lo vi'ecpe notci lo se judri be la'oi .@m@. kei je
