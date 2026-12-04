@@ -56,7 +56,7 @@ data SeCpedu =
   -- notci pe lo makcu ke tavla kumfa pe'a gi ko'a jai rinka lo nu benji
   -- lo vi'ecpe notci pe lo na'e makcu ke tavla kumfa pe'a
   Verify MXID |
-  -- | ni'o la'oi .Hoot. jai rinka lo nu benji lo cunso pe'a je ke cmima
+  -- | .i la'oi .Hoot. jai rinka lo nu benji lo cunso pe'a je ke cmima
   -- be le liste pe la .varik.
   Hoot |
   Thanks |
