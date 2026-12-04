@@ -40,6 +40,7 @@ data SeCpedu =
   -- vimcu pe'a lo se me'oi .MXID. lo ro tavla kumfa pe'a je ke se jai
   -- .indika be lo gaftercu'a co'e... kei goi ko'a ge'u joi lo nu benji
   -- zo'e pe la'oi .@krinu@.
+  Unban MXID String |
   Kick MXID String |
   -- | .i va'o zo'e fa la'o zoi. @Mute m@ .zoi. jai rinka lo nu li
   -- ni'u cu binxo pe'a lo ni lo se judri be la'oi .@m@. me'oi .Matrix.
@@ -88,6 +89,7 @@ queue :: BardaOpP -> Either Desync OpQueue;
 queue theOp = case op theOp of {
   Ticket p k -> _;
   Ban p k -> _;
+  Unban p k -> _;
   Kick p k -> _;
   Mute p k -> _;
   Verify p -> _;
