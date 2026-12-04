@@ -61,6 +61,8 @@ data SeCpedu =
   Hoot |
   Thanks |
   Brick |
+  -- | ni'o la'oi .Help. jai rinka lo nu benji lo notci je ke jai
+  -- .indika be tu'a lo notci je ke mapti be la'oi .MXADM.
   Help;
 
 data BardaOpP = BardaOpP {
