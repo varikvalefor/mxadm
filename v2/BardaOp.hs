@@ -65,6 +65,16 @@ data SeCpedu =
   -- .indika be tu'a lo notci je ke mapti be la'oi .MXADM.
   Help;
 
+-- | ni'o sa'u la'oi .BardaOpP. se ctaipe lo sinxa be lo notci je ke
+-- srana be la'oi .MXADM... be'o be'o poi ke'a sampu je cu jai steci
+-- lo su'u spuda
+--
+-- .i sa'u nai ru'e ro da poi ke'a ctaipe la'oi .BardaOpP. je cu mapti
+-- zo'u lo se jatna be lo me'oi .@cpedu@. be da cu benji lo notci je ke
+-- se cmene pe'a be lo mu'oi zoi. @cpeduNotci@ .zoi. be da be'o be'o poi
+-- ke'a jai .indika lo du'u lo prenu pe lo se jatna be lo
+-- me'oi .@cpedu@. be da cu djica lo se rinka be tu'a lo me'oi .@op@. be
+-- da
 data BardaOpP = BardaOpP {
   op :: SeCpedu,
   cpedu :: MXID,
