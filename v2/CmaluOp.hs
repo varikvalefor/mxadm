@@ -41,8 +41,9 @@ data CmaluOp
   | KPKumfaMap KPOp KumfaPF MXID;
 
 exec :: TkrState -> CmaluOp -> IO (Maybe ErrorCode);
-exec t co = case co of
+exec t co = case co of {
   Benji n k ms -> _;
   WKp kpop k m -> _;
   WPNKumfaMap kpnop kf m n -> _;
   KPKumfaMap kpop kf m -> _ $ mapM (\k -> exec t $ WKp kpop k m) $ filter (flip (kumfaPF kf) t) _;
+}
