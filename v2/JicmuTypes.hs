@@ -21,5 +21,10 @@ data ErrorCode =
 data Notci = Notci {
 };
 
+data Kumfa = Kumfa {
+  kumfaId :: String
+}
+
 data TkrState = TkrState {
+  kumfa :: [Kumfa]
 }
