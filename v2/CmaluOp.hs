@@ -25,7 +25,7 @@ data KOp =
   GetPowerLevels |
   SetPowerLevels;
 
-type KumfaPF = KumfaId -> TKrState -> Bool;
+type KumfaPF = KumfaId -> TkrState -> Bool;
 -- \^ TODO: .i la .varik. cu djica tu'a la'oi .Show... jenai ku'i cu
 -- jinvi le du'u le fancu co'e cu mapti tu'a la'oi .Show.  .i xu
 -- mapti sampu fa lo su'u ciksi lo se ctaipe pe lo su'u jetnu kei
