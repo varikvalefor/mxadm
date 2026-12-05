@@ -21,10 +21,10 @@ data ErrorCode =
 data Notci = Notci {
 };
 
-record Kumfa = Kumfa {
+data Kumfa = Kumfa {
   kumfaId :: KumfaId
-}
+};
 
-record TkrState = TkrState {
+data TkrState = TkrState {
   kumfa :: [Kumfa]
 }
