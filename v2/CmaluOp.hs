@@ -1,6 +1,15 @@
 module CmaluOp where
 
-import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode, TkrState, kumfaId, kumfa);
+import JicmuTypes (
+  Notci,
+  MXID,
+  NotciId,
+  KumfaId,
+  ErrorCode,
+  TkrState,
+  kumfaId,
+  kumfa
+  );
 
 data CmaluOpP = CmaluOpP {
   op :: CmaluOp
