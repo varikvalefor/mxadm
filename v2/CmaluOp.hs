@@ -12,6 +12,9 @@ data KPOp =
   ToheJostolcru |
   Invite;
 
+data KOp =
+  PowerLevel;
+
 data CmaluOp
   = Benji Notci KumfaId [MXID]
   | WKp KPOp KumfaId MXID;
