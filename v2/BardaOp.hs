@@ -32,6 +32,15 @@ data SeCpedu =
   -- .indika be lo gaftercu'a co'e... kei goi ko'a ge'u joi lo nu benji
   -- zo'e pe la'oi .@krinu@.
   Ban MXID String |
+  -- | .i la'o zoi. @Unban m krinu@ .zoi. mapti tu'a lo konkatena be zoi
+  -- zoi. !mxadm yesreallyunban .zoi. bei lo valsi bitmu lerfu bei la'oi
+  -- .@m@. bei lo valsi bitmu lerfu bei la'oi .krinu.
+  --
+  -- .i sa'u nai ru'e la'o zoi. @Unban m krinu@ .zoi. jai rinka lo nu
+  -- na'e jostolcru lo se judri be la'oi .@m@... je cu benji lo jai
+  -- .indika be lo du'u la'oi .@krinu@. velski lo krinu be lo nu xruti
+  -- pe'a
+  Unban MXID String |
   -- | .i la'o zoi. @Kick m krinu@ .zoi. mapti tu'a lo konkatena be zoi
   -- zoi. !mxadm yesreallykick .zoi. bei lo valsi bitmu lerfu bei la'oi
   -- .@m@. bei lo valsi bitmu lerfu bei la'oi .krinu.
@@ -40,7 +49,6 @@ data SeCpedu =
   -- vimcu pe'a lo se me'oi .MXID. lo ro tavla kumfa pe'a je ke se jai
   -- .indika be lo gaftercu'a co'e... kei goi ko'a ge'u joi lo nu benji
   -- zo'e pe la'oi .@krinu@.
-  Unban MXID String |
   Kick MXID String |
   -- | .i va'o zo'e fa la'o zoi. @Mute m@ .zoi. jai rinka lo nu li
   -- ni'u cu binxo pe'a lo ni lo se judri be la'oi .@m@. me'oi .Matrix.
