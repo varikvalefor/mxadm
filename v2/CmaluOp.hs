@@ -12,6 +12,8 @@ data KPOp =
   ToheJostolcru |
   Invite;
 
+-- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
+-- tavla kumfa pe'a be'o poi ke'a na mapti tu'a lo steci be lo prenu
 data KOp =
   PowerLevel;
 
