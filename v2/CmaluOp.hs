@@ -9,6 +9,7 @@ data CmaluOpP = CmaluOpP {
 
 data KPOp =
   Jostolcru |
+  ToheJostolcru |
   Invite;
 
 data CmaluOp
