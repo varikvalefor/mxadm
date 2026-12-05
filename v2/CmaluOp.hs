@@ -10,6 +10,7 @@ data CmaluOpP = CmaluOpP {
 data KPOp =
   Jostolcru |
   ToheJostolcru |
+  SetPowerLevel |
   Invite;
 
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
