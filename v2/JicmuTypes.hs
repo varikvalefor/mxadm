@@ -21,7 +21,7 @@ data ErrorCode =
 data Notci = Notci {
 };
 
-data Kumfa = Kumfa {
+record Kumfa = Kumfa {
   kumfaId :: KumfaId
 }
 
