@@ -7,10 +7,13 @@ data CmaluOpP = CmaluOpP {
   op :: CmaluOp
 };
 
+data KPOp =
+  Jostolcru |
+  Invite;
+
 data CmaluOp
   = Benji Notci KumfaId [MXID]
-  | Jostolcru KumfaId MXID
-  | Invite MXID KumfaId;
+  | WKp KPOp KumfaId MXID;
 
 exec :: TkrState -> CmaluOp -> IO (Maybe ErrorCode);
 exec = _;
