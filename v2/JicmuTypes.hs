@@ -16,6 +16,9 @@ data ErrorCode =
   NaCurmi |
   ErrGeneric String;
 
+sequin :: IO [Maybe ErrorCode] -> IO (Maybe ErrorCode)
+sequin = _;
+
 -- | ni'o la'oi .Notci. se ctaipe lo notci je ke se benji be fu
 -- la'oi .Matrix.
 data Notci = Notci {
