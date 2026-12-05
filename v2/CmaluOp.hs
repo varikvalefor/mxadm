@@ -7,6 +7,9 @@ data CmaluOpP = CmaluOpP {
   op :: CmaluOp
 };
 
+-- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
+-- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo prenu... je
+-- poi lo su'o namcu cu co'e ja jai sarcu tu'a ke'a
 data KPNOp =
   SetPowerLevel;
 
