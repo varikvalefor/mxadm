@@ -25,6 +25,6 @@ data Kumfa = Kumfa {
   kumfaId :: KumfaId
 }
 
-data TkrState = TkrState {
+record TkrState = TkrState {
   kumfa :: [Kumfa]
 }
