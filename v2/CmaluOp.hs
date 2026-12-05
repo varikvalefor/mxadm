@@ -20,7 +20,8 @@ data KOp =
 
 data CmaluOp
   = Benji Notci KumfaId [MXID]
-  | WKp KPOp KumfaId MXID;
+  | WKp KPOp KumfaId MXID
+  | KPKumfaMap KPOp (KumfaId -> TkrState -> Bool) MXID;
 
 exec :: TkrState -> CmaluOp -> IO (Maybe ErrorCode);
 exec = _;
