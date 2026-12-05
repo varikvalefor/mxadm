@@ -50,14 +50,14 @@ data CmaluOp
   | WPNKumfaMap KPNOp KumfaPF MXID Integer
   | KPKumfaMap KPOp KumfaPF MXID;
 
-exec :: TkrState -> CmaluOp -> IO (Maybe ErrorCode);
-exec t co = case co of {
+exec :: TkrState -> CmaluOpP -> IO (Maybe ErrorCode);
+exec t co = case (op co) of {
   Benji n k ms -> _;
   WKp kpop k m -> _;
   WKpn kpop k m n -> _;
   WPNKumfaMap kpnop kf m n -> _;
   KPKumfaMap kpop kf m ->
-    _ $ mapM (\k -> exec t $ WKp kpop k m) $ mKumfa kf;
+    _ $ mapM (\k -> exec t $ CmaluOpP {op = WKp kpop k m}) $ mKumfa kf;
 } where {
   mKumfa = \kf -> filter (flip (kumfaPF kf) t) $ map kumfaId $ kumfa t;
 }
