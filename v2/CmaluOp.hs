@@ -1,6 +1,6 @@
 module CmaluOp where
 
-import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode, TkrState);
+import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode, TkrState, kumfaId, kumfa);
 
 data CmaluOpP = CmaluOpP {
   op :: CmaluOp
@@ -48,5 +48,5 @@ exec t co = case co of {
   KPKumfaMap kpop kf m ->
     _ $ mapM (\k -> exec t $ WKp kpop k m) $ mKumfa kf;
 } where {
-  mKumfa = \kf -> filter (flip (kumfaPF kf) t) _;
+  mKumfa = \kf -> filter (flip (kumfaPF kf) t) $ map kumfaId $ kumfa t;
 }
