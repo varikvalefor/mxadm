@@ -31,6 +31,9 @@ type KumfaPF = KumfaId -> TkrState -> Bool;
 -- mapti sampu fa lo su'u ciksi lo se ctaipe pe lo su'u jetnu kei
 -- fancu ge'u ku joi lo fancu be ri bei lo su'u jetnu kei fancu
 
+kumfaPF :: KumfaPF -> (KumfaId -> TkrState -> Bool);
+kumfaPF = _
+
 data CmaluOp
   = Benji Notci KumfaId [MXID]
   | WKp KPOp KumfaId MXID
