@@ -45,6 +45,5 @@ exec t co = case co of {
   Benji n k ms -> _;
   WKp kpop k m -> _;
   WPNKumfaMap kpnop kf m n -> _;
-  KPKumfaMap kpop kf m -> _ $ mapM kpKumfaMapRec $ filter (flip (kumfaPF kf) t) _;
-} where
-  kpKumfaMapRec = (\k -> exec t $ WKp kpop k m)
+  KPKumfaMap kpop kf m -> _ $ mapM (\k -> exec t $ WKp kpop k m) $ filter (flip (kumfaPF kf) t) _;
+}
