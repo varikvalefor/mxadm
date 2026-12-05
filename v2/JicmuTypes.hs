@@ -22,7 +22,7 @@ data Notci = Notci {
 };
 
 data Kumfa = Kumfa {
-  kumfaId :: String
+  kumfaId :: KumfaId
 }
 
 data TkrState = TkrState {
