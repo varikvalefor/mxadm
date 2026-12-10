@@ -17,6 +17,9 @@ data CmaluOpP = CmaluOpP {
   -- sinxa be la'o zoi. @op x@ .zoi. gi ga je ko'a du
   -- la'o zoi. @'Just' c@ .zoi. gi la'oi .@c@. me'oi .database. cmene lo
   -- se sinxa be la'o zoi. @op x @.zoi.
+  --
+  -- .i la .varik. cu jinvi le du'u lo cmene cu jai filri'a lo nu mapti
+  -- ke na'e ke temci porsi ke'e zukte pe'a tu'a lo se ke co'e ja cpedu
   sqlId :: Maybe String,
   op :: CmaluOp
 };
