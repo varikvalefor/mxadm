@@ -56,7 +56,7 @@ data CmaluOp =
   WPNKumfaMap KPNOp KumfaPF MXID Integer |
   KPKumfaMap KPOp KumfaPF MXID;
 
-exec :: TkrState -> CmaluOpP -> IO (Maybe ErrorCode);
+exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
   Nothing -> cninoSqlId t co >>= exec t;
   Just sqlId' -> case op co of {
