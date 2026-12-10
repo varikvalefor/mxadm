@@ -96,7 +96,7 @@ exec t co = case sqlId co of {
     -- \| ni'o la .varik. cu jinvi le du'u zo'oi .m. cmavlaka'i
     -- zo mapti
     mKumfa :: KumfaPF -> [KumfaId];
-    mKumfa = \kf -> filter (flip (kumfaPF kf) t) kids
+    mKumfa kf = filter (flip (kumfaPF kf) t) kids
       where {
         kids = map kumfaId $ kumfa t;
     };
