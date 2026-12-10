@@ -74,10 +74,9 @@ data CmaluOp =
   WMNKumfaMap KPNOp KumfaPF MXID Integer |
   KPKumfaMap KPOp KumfaPF MXID;
 
--- | ni'o sa'u ga ce'o la'o zoi. @exec t c@ .zoi. troci pe'a tu'a lo se
--- sinxa be la'oi .@c@. gi ga jonai ga je .indika lo du'u fliba tu'a
--- la'oi .@c@. gi rapli pe'a fa tu'a la'o zoi. @exec t c@ .zoi. gi
--- tolsti
+-- | ni'o sa'u ga ce'o ko'a goi la'o zoi. @exec t c@ .zoi. troci pe'a
+-- tu'a lo se sinxa be la'oi .@c@. gi ga jonai ga je .indika lo du'u
+-- fliba tu'a la'oi .@c@. gi rapli pe'a fa tu'a ko'a gi tolsti
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
   Nothing -> cninoSqlId t co >>= exec t;
