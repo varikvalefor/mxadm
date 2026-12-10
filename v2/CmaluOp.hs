@@ -10,6 +10,9 @@ import JicmuTypes (
   kumfaId,
   kumfa
   );
+import Control.Monad (
+  replicateM
+  );
 import System.Random (
   randomRIO
   );
@@ -109,14 +112,8 @@ cninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
 cninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
   where {
     cunsoPe'a :: IO String;
-    cunsoPe'a = cunsoPe'a' []
+    cunsoPe'a = replicateM 12 cc
       where {
-        cunsoPe'a' :: String -> IO String;
-        cunsoPe'a' x = if length x >= 12 then pure x else rek x;
-
-        rek :: String -> IO String;
-        rek x = cc >>= cunsoPe'a' . (:x);
-
         cc :: IO Char;
         cc = randomRIO ('!', '~');
     };
