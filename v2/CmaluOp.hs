@@ -38,11 +38,13 @@ data KOp =
 
 -- | ni'o la'oi .KumfaPF. mapti lo fancu be lo'i cmene be lo tavla kumfa
 -- pe'a be'o bei lo'i me'oi .boolean.
-type KumfaPF = KumfaId -> TkrState -> Bool;
--- \^ TODO: .i la .varik. cu djica tu'a la'oi .Show... jenai ku'i cu
--- jinvi le du'u le fancu co'e cu mapti tu'a la'oi .Show.  .i xu
--- mapti sampu fa lo su'u ciksi lo se ctaipe pe lo su'u jetnu kei
--- fancu ge'u ku joi lo fancu be ri bei lo su'u jetnu kei fancu
+data KumfaPF =
+  -- | ni'o ro da zo'u ga jo da mapti tu'a la'o zoi. @klesi b @.zoi. gi
+  -- ga je co'e gi ga je lo cmene be da cu cmima pe'a lo
+  -- me'oi .TkrState. co'e gi su'o de poi ke'a cmima lo'i tavla kumfa
+  -- klesi pe lo me'oi .TkrState. zo'u .indika lo du'u da cmima de
+  Klesi :: [String] -> KumfaPF;
+-- \^ TODO: .i ma drata je cu mapti
 
 kumfaPF :: KumfaPF -> (KumfaId -> TkrState -> Bool);
 kumfaPF = _
