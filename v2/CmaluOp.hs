@@ -115,10 +115,10 @@ cninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
         cunsoPe'a' x = if length x >= 12 then pure x else rek x;
 
         rek :: String -> IO String;
-        rek x = r >>= cunsoPe'a' . (:x);
+        rek x = cc >>= cunsoPe'a' . (:x);
 
-        r :: IO Char;
-        r = randomRIO ('!', '~');
+        cc :: IO Char;
+        cc = randomRIO ('!', '~');
     };
 
     recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
