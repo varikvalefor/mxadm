@@ -83,7 +83,7 @@ data CmaluOp =
 -- cusku fi le me'oi .database. fe lo se du'u tolsti
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
-  Nothing -> cninoSqlId t co >>= exec t;
+  Nothing -> wCninoSqlId t co >>= exec t;
   Just sqlId' -> case op co of {
     Benji n -> _;
     WKm kpop k m -> _;
@@ -100,19 +100,19 @@ exec t co = case sqlId co of {
   };
 };
 
--- | ni'o sa'u la'o zoi. @cninoSqlId x@ .zoi. jai rinka lo nu facki ko'a
+-- | ni'o sa'u la'o zoi. @wCninoSqlId x@ .zoi. jai rinka lo nu facki ko'a
 -- goi lo cnino cmene be lo se sinxa be la'oi .@x@. ce'o cu jmina pe'a
 -- lo jai .indika be tu'a la'oi .@x@... lu'u joi tu'a ko'a lo
 -- me'oi .database. ce'o cu me'oi .'pure'. lo versiio be la'oi .@x@.
 -- be'o poi ke'a jai .indika tu'a ko'a
-cninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
-cninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
+wCninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
+wCninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
   where {
     cunsoPe'a :: IO String;
     cunsoPe'a = replicateM 12 $ randomRIO ('!', '~');
 
     recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
-    recurse' _ False = cninoSqlId t c;
+    recurse' _ False = wCninoSqlId t c;
     recurse' c True = return c;
 
     jSql :: CmaluOpP -> IO Bool;
