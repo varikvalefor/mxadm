@@ -112,7 +112,7 @@ exec' t = either (cond . map (exec' t . Right . (:[]))) _
   where {
   cond :: [IO (Maybe ErrorCode)] -> IO (Maybe ErrorCode);
   cond = _;
-}
+};
 
 exec :: TkrState -> BardaOpP -> IO (Maybe ErrorCode);
 exec t = exec' t . queue;
