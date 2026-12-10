@@ -52,7 +52,7 @@ data CmaluOp
   | KPKumfaMap KPOp KumfaPF MXID;
 
 exec :: TkrState -> CmaluOpP -> IO (Maybe ErrorCode);
-exec t co = case (sqlId co) of {
+exec t co = case sqlId co of {
   Nothing -> _ >>= exec t;
   Just sqlId' -> case (op co) of {
     Benji n k ms -> _;
