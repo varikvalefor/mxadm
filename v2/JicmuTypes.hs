@@ -29,5 +29,6 @@ data Kumfa = Kumfa {
 };
 
 data TkrState = TkrState {
-  kumfa :: [Kumfa]
+  kumfa :: [Kumfa],
+  kumfaKlesi :: [(KumfaId, KumfaId)]
 }
