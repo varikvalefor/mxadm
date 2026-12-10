@@ -76,7 +76,8 @@ data CmaluOp =
 
 -- | ni'o sa'u ga ce'o ko'a goi la'o zoi. @exec t c@ .zoi. troci pe'a
 -- tu'a lo se sinxa be la'oi .@c@. gi ga jonai ga je .indika lo du'u
--- fliba tu'a la'oi .@c@. gi rapli pe'a fa tu'a ko'a gi tolsti
+-- fliba tu'a la'oi .@c@. gi rapli pe'a fa tu'a ko'a gi tolsti... je cu
+-- cusku fi le me'oi .database. fe lo se du'u tolsti
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
   Nothing -> cninoSqlId t co >>= exec t;
