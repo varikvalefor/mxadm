@@ -90,6 +90,8 @@ exec t co = case sqlId co of {
       let recurse = (\k -> exec t $ CmaluOpP {op = WKm kpop k m}) in
       _ $ mapM recurse $ mKumfa kf;
   } where {
+    -- \| ni'o la .varik. cu jinvi le du'u zo'oi .m. cmavlaka'i
+    -- zo mapti
     mKumfa :: KumfaPF -> [KumfaId];
     mKumfa = \kf -> filter (flip (kumfaPF kf) t) kids
       where {
