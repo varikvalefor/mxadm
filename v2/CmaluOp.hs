@@ -60,7 +60,8 @@ exec t co = case sqlId co of {
     WKpn kpop k m n -> _;
     WPNKumfaMap kpnop kf m n -> _;
     KPKumfaMap kpop kf m ->
-      _ $ mapM (\k -> exec t $ CmaluOpP {op = WKp kpop k m}) $ mKumfa kf;
+      let recurse = (\k -> exec t $ CmaluOpP {op = WKp kpop k m}) in
+      _ $ mapM recurse $ mKumfa kf;
   } where {
     mKumfa = \kf -> filter (flip (kumfaPF kf) t) $ map kumfaId $ kumfa t;
   }
