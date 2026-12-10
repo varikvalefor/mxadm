@@ -88,6 +88,16 @@ data CmaluOp =
   -- .i la .varik. cu jinvi le du'u la'oi .WKmn. joi zo'e cu jai filri'a
   -- lo smimlu be tu'a la'oi .'map'.
   WKmn KPNOp KumfaId MXID Integer |
+  -- | ni'o la .varik. cu zu'edji tu'a lo su'u la'oi .@WKm@. mapti
+  -- vrici  .i ku'i la .varik. cu jinvi le du'u la'oi .@WKmn@. jai
+  -- filri'a lo nu zukte lo me'oi .'KPNOp'. ke'i je ke jai steci be lo
+  -- se me'oi .MXID. joi lo tavla kumfa pe'a
+  --
+  -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KPOp'. cu
+  -- jai filri'a lo nu jimpe
+  --
+  -- .i la .varik. cu jinvi le du'u la'oi .WKm. joi zo'e cu jai filri'a
+  -- lo smimlu be tu'a la'oi .'map'.
   WKm KPOp KumfaId MXID |
   WMNKumfaMap KPNOp KumfaPF MXID Integer |
   KPKumfaMap KPOp KumfaPF MXID;
