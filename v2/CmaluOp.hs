@@ -12,6 +12,7 @@ import JicmuTypes (
   );
 
 data CmaluOpP = CmaluOpP {
+  sqlId :: String,
   op :: CmaluOp
 };
 
