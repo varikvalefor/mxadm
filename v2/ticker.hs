@@ -2,6 +2,7 @@
 -- .i la .varik. na birti
 
 import BardaOp (BardaOpP, exec);
+import CmaluOp (CmaluOpP);
 import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode, TkrState, sequin);
 import Control.Concurrent (threadDelay);
 import System.OpenBSD.Plegg (plegg);
@@ -13,4 +14,8 @@ lupe :: TkrState -> IO ();
 lupe t = retrieve t >>= mapM_ (exec t) >> threadDelay 30000 >> main;
 
 main :: IO ();
-main = plegg _ >> (lupe =<< _);
+main = plegg _ >> _ >>= \t -> cmaluOps t >> lupe t
+  where {
+    cmaluOps :: TkrState -> IO ();
+    cmaluOps = _;
+};
