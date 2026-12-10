@@ -112,11 +112,7 @@ cninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
 cninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
   where {
     cunsoPe'a :: IO String;
-    cunsoPe'a = replicateM 12 cc
-      where {
-        cc :: IO Char;
-        cc = randomRIO ('!', '~');
-    };
+    cunsoPe'a = replicateM 12 $ randomRIO ('!', '~');
 
     recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
     recurse' _ False = cninoSqlId t c;
