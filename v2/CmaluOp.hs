@@ -53,7 +53,7 @@ data CmaluOp
 
 exec :: TkrState -> CmaluOpP -> IO (Maybe ErrorCode);
 exec t co = case sqlId co of {
-  Nothing -> _ >>= exec t;
+  Nothing -> cninoSqlId t co >>= exec t;
   Just sqlId' -> case op co of {
     Benji n k ms -> _;
     WKp kpop k m -> _;
@@ -66,3 +66,17 @@ exec t co = case sqlId co of {
     mKumfa = \kf -> filter (flip (kumfaPF kf) t) $ map kumfaId $ kumfa t;
   }
 }
+
+cninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
+cninoSqlId t c = fmap c'f _ >>= \c' -> jSql c' >>= recurse' c'
+  where {
+    recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
+    recurse' _ False = cninoSqlId t c;
+    recurse' c True = return c;
+
+    jSql :: CmaluOpP -> IO Bool;
+    jSql = _;
+
+    c'f :: String -> CmaluOpP;
+    c'f s = c {sqlId = Just s};
+};
