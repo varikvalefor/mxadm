@@ -66,9 +66,9 @@ exec t co = case sqlId co of {
     mKumfa = \kf -> filter (flip (kumfaPF kf) t) kids
       where {
         kids = map kumfaId $ kumfa t;
-    }
-  }
-}
+    };
+  };
+};
 
 cninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
 cninoSqlId t c = fmap c'f _ >>= \c' -> jSql c' >>= recurse' c'
