@@ -71,6 +71,8 @@ kumfaPF = _
 -- lo me'oi .database. fe tu'a lo porsi be lo da'i fasnu... kei kei je
 -- le ka ce'u mapti lo su'u pluja fa lo se ctaipe be ce'u
 data CmaluOp =
+  -- | ni'o la'o zoi. @Benji n@ .zoi. sinxa lo su'u benji lo notci je ke
+  -- jai se .indika be tu'a la'oi .@n@.
   Benji Notci |
   WKmn KPNOp KumfaId MXID Integer |
   WKm KPOp KumfaId MXID |
