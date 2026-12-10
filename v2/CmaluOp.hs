@@ -54,7 +54,7 @@ data CmaluOp
 exec :: TkrState -> CmaluOpP -> IO (Maybe ErrorCode);
 exec t co = case sqlId co of {
   Nothing -> _ >>= exec t;
-  Just sqlId' -> case (op co) of {
+  Just sqlId' -> case op co of {
     Benji n k ms -> _;
     WKp kpop k m -> _;
     WKpn kpop k m n -> _;
