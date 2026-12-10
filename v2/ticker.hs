@@ -13,4 +13,4 @@ lupe :: TkrState -> IO ();
 lupe t = retrieve t >>= maybe (tkr t) . sequin . sequence . mapM_ exec >> threadDelay 30000 >> main;
 
 main :: IO ();
-main = plegg _ >> lupe =<< _;
+main = plegg _ >> (lupe =<< _);
