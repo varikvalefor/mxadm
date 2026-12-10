@@ -34,6 +34,9 @@ data CmaluOpP = CmaluOpP {
 -- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo prenu... je
 -- poi lo su'o namcu cu co'e ja jai sarcu tu'a ke'a
 data KPNOp =
+  -- | ni'o la'oi .@SetPowerLevel@. jai rinka lo nu bixygau pe'a lo se
+  -- me'oi .MXID. zo'e poi lo namcu cu ni ke'a vlipa tu'a lo tavla kumfa
+  -- pe'a je ke se judri
   SetPowerLevel;
 
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
