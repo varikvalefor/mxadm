@@ -71,7 +71,7 @@ data CmaluOp =
   Benji Notci |
   WKmn KPNOp KumfaId MXID Integer |
   WKm KPOp KumfaId MXID |
-  WPNKumfaMap KPNOp KumfaPF MXID Integer |
+  WMNKumfaMap KPNOp KumfaPF MXID Integer |
   KPKumfaMap KPOp KumfaPF MXID;
 
 -- | ni'o sa'u ga ce'o la'o zoi. @exec t c@ .zoi. troci pe'a tu'a lo se
@@ -85,7 +85,7 @@ exec t co = case sqlId co of {
     Benji n -> _;
     WKm kpop k m -> _;
     WKmn kpop k m n -> _;
-    WPNKumfaMap kpnop kf m n -> _;
+    WMNKumfaMap kpnop kf m n -> _;
     KPKumfaMap kpop kf m ->
       let recurse = (\k -> exec t $ CmaluOpP {op = WKm kpop k m}) in
       _ $ mapM recurse $ mKumfa kf;
