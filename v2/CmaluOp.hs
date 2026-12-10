@@ -91,7 +91,7 @@ exec t co = case sqlId co of {
     WMNKumfaMap kpnop kf m n -> _;
     KPKumfaMap kpop kf m ->
       let recurse k = exec t $ CmaluOpP {op = WKm kpop k m} in
-      _ $ mapM recurse $ mKumfa kf;
+      (\_ -> pure ()) $ mapM recurse $ mKumfa kf;
   } where {
     -- \| ni'o la .varik. cu jinvi le du'u zo'oi .m. cmavlaka'i
     -- zo mapti
