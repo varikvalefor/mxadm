@@ -63,7 +63,10 @@ exec t co = case sqlId co of {
       let recurse = (\k -> exec t $ CmaluOpP {op = WKp kpop k m}) in
       _ $ mapM recurse $ mKumfa kf;
   } where {
-    mKumfa = \f -> filter (flip (kumfaPF f) t) $ map kumfaId $ kumfa t;
+    mKumfa = \f -> filter (flip (kumfaPF f) t) $ kids
+      where {
+        kids = map kumfaId $ kumfa t;
+    }
   }
 }
 
