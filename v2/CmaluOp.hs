@@ -70,7 +70,7 @@ kumfaPF = _
 data CmaluOp =
   Benji Notci |
   WKmn KPNOp KumfaId MXID Integer |
-  WKp KPOp KumfaId MXID |
+  WKm KPOp KumfaId MXID |
   WPNKumfaMap KPNOp KumfaPF MXID Integer |
   KPKumfaMap KPOp KumfaPF MXID;
 
@@ -83,11 +83,11 @@ exec t co = case sqlId co of {
   Nothing -> cninoSqlId t co >>= exec t;
   Just sqlId' -> case op co of {
     Benji n -> _;
-    WKp kpop k m -> _;
+    WKm kpop k m -> _;
     WKmn kpop k m n -> _;
     WPNKumfaMap kpnop kf m n -> _;
     KPKumfaMap kpop kf m ->
-      let recurse = (\k -> exec t $ CmaluOpP {op = WKp kpop k m}) in
+      let recurse = (\k -> exec t $ CmaluOpP {op = WKm kpop k m}) in
       _ $ mapM recurse $ mKumfa kf;
   } where {
     mKumfa = \kf -> filter (flip (kumfaPF kf) t) kids
