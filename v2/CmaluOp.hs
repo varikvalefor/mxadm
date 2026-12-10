@@ -45,12 +45,12 @@ type KumfaPF = KumfaId -> TkrState -> Bool;
 kumfaPF :: KumfaPF -> (KumfaId -> TkrState -> Bool);
 kumfaPF = _
 
-data CmaluOp
-  = Benji Notci KumfaId [MXID]
-  | WKpn KPNOp KumfaId MXID Integer
-  | WKp KPOp KumfaId MXID
-  | WPNKumfaMap KPNOp KumfaPF MXID Integer
-  | KPKumfaMap KPOp KumfaPF MXID;
+data CmaluOp =
+  Benji Notci KumfaId [MXID] |
+  WKpn KPNOp KumfaId MXID Integer |
+  WKp KPOp KumfaId MXID |
+  WPNKumfaMap KPNOp KumfaPF MXID Integer |
+  KPKumfaMap KPOp KumfaPF MXID;
 
 exec :: TkrState -> CmaluOpP -> IO (Maybe ErrorCode);
 exec t co = case sqlId co of {
