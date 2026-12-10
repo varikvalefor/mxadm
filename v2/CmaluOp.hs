@@ -100,9 +100,9 @@ exec t co = case sqlId co of {
   };
 };
 
--- | ni'o sa'u la'o zoi. @wCninoSqlId x@ .zoi. jai rinka lo nu facki ko'a
--- goi lo cnino cmene be lo se sinxa be la'oi .@x@. ce'o cu jmina pe'a
--- lo jai .indika be tu'a la'oi .@x@... lu'u joi tu'a ko'a lo
+-- | ni'o sa'u la'o zoi. @wCninoSqlId x@ .zoi. jai rinka lo nu facki
+-- ko'a goi lo cnino cmene be lo se sinxa be la'oi .@x@. ce'o cu jmina
+-- pe'a lo jai .indika be tu'a la'oi .@x@... lu'u joi tu'a ko'a lo
 -- me'oi .database. ce'o cu me'oi .'pure'. lo versiio be la'oi .@x@.
 -- be'o poi ke'a jai .indika tu'a ko'a
 wCninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
