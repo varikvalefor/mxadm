@@ -102,7 +102,7 @@ type Desync = [CmaluOpP];
 -- cmalu be'o poi ke'a jai rinka lo jai se .indika be tu'a da... je poi
 -- na sarcu fa lo nu ro de poi ke'a xi re cmima ke'a xi pa zo'u de
 -- lidne lo se lidne be da bei tu'a ke'a lo'i jai se troci pe'a... gi
--- lo me'oi .@queue@ be da cu du lo porsi be lo'i cmalu be'o poi ke'a
+-- lo me'oi .@queue@. be da cu du lo porsi be lo'i cmalu be'o poi ke'a
 -- jai rinka lo jai se .indika be tu'a da je poi jinvi le du'u co'e ja
 -- sarcu fa lo su'u ro de poi ke'a xi re cmima ke'a xi pa zo'u de lidne
 -- lo se lidne be de bei ke'a lo'i jai se zukte
