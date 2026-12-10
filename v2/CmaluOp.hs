@@ -80,8 +80,11 @@ exec t co = case sqlId co of {
 };
 
 cninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
-cninoSqlId t c = fmap c'f _ >>= \c' -> jSql c' >>= recurse' c'
+cninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
   where {
+    cunsoPe'a :: IO String;
+    cunsoPe'a = _;
+
     recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
     recurse' _ False = cninoSqlId t c;
     recurse' c True = return c;
