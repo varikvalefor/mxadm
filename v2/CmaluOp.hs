@@ -56,7 +56,7 @@ data KOp =
 -- | ni'o la'oi .KumfaPF. mapti lo fancu be lo'i cmene be lo tavla kumfa
 -- pe'a be'o bei lo'i me'oi .boolean.
 data KumfaPF =
-  -- | ni'o ro da zo'u ga jo da mapti tu'a la'o zoi. @KpfKlesi b @.zoi.
+  -- | ni'o ro da zo'u ga jo da mapti tu'a la'o zoi. @KpfKlesi b@ .zoi.
   -- gi ga je co'e gi ga je lo cmene be da cu cmima pe'a lo
   -- me'oi .TkrState. co'e gi su'o de poi ke'a cmima lo'i tavla kumfa
   -- klesi pe lo me'oi .TkrState. zo'u .indika lo du'u da cmima de
