@@ -10,6 +10,9 @@ import JicmuTypes (
   kumfaId,
   kumfa
   );
+import System.Random (
+  randomRIO
+  );
 
 data CmaluOpP = CmaluOpP {
   -- | ni'o ga jonai ga je ko'a goi la'o zoi. @sqlId x@ .zoi. du la'oi
@@ -103,7 +106,14 @@ cninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
 cninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
   where {
     cunsoPe'a :: IO String;
-    cunsoPe'a = _;
+    cunsoPe'a = cunsoPe'a' []
+      where {
+        cunsoPe'a' :: String -> IO String;
+        cunsoPe'a' x = if length x >= 12 then pure x else r >>= cunsoPe'a' . (:x);
+
+        r :: IO Char;
+        r = randomRIO ('!', '~');
+    };
 
     recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
     recurse' _ False = cninoSqlId t c;
