@@ -74,6 +74,14 @@ data CmaluOp =
   -- | ni'o la'o zoi. @Benji n@ .zoi. sinxa lo su'u benji lo notci je ke
   -- jai se .indika be tu'a la'oi .@n@.
   Benji Notci |
+  -- | ni'o la .varik. cu zu'edji tu'a lo su'u la'oi .@WKmn@. mapti
+  -- vrici
+  --
+  -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KPNOp'. cu
+  -- jai filri'a lo nu jimpe
+  --
+  -- .i la .varik. cu jinvi le du'u la'oi .WKmn. joi zo'e cu jai filri'a
+  -- lo smimlu be tu'a la'oi .'map'.
   WKmn KPNOp KumfaId MXID Integer |
   WKm KPOp KumfaId MXID |
   WMNKumfaMap KPNOp KumfaPF MXID Integer |
