@@ -50,7 +50,7 @@ kumfaPF :: KumfaPF -> (KumfaId -> TkrState -> Bool);
 kumfaPF = _
 
 data CmaluOp =
-  Benji Notci KumfaId [MXID] |
+  Benji Notci |
   WKpn KPNOp KumfaId MXID Integer |
   WKp KPOp KumfaId MXID |
   WPNKumfaMap KPNOp KumfaPF MXID Integer |
