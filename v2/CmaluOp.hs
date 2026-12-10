@@ -69,7 +69,7 @@ kumfaPF = _
 -- le ka ce'u mapti lo su'u pluja fa lo se ctaipe be ce'u
 data CmaluOp =
   Benji Notci |
-  WKpn KPNOp KumfaId MXID Integer |
+  WKmn KPNOp KumfaId MXID Integer |
   WKp KPOp KumfaId MXID |
   WPNKumfaMap KPNOp KumfaPF MXID Integer |
   KPKumfaMap KPOp KumfaPF MXID;
@@ -84,7 +84,7 @@ exec t co = case sqlId co of {
   Just sqlId' -> case op co of {
     Benji n -> _;
     WKp kpop k m -> _;
-    WKpn kpop k m n -> _;
+    WKmn kpop k m n -> _;
     WPNKumfaMap kpnop kf m n -> _;
     KPKumfaMap kpop kf m ->
       let recurse = (\k -> exec t $ CmaluOpP {op = WKp kpop k m}) in
