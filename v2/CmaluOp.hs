@@ -36,6 +36,8 @@ data KOp =
   GetPowerLevels |
   SetPowerLevels;
 
+-- | ni'o la'oi .KumfaPF. mapti lo fancu be lo'i cmene be lo tavla kumfa
+-- pe'a be'o bei lo'i me'oi .boolean.
 type KumfaPF = KumfaId -> TkrState -> Bool;
 -- \^ TODO: .i la .varik. cu djica tu'a la'oi .Show... jenai ku'i cu
 -- jinvi le du'u le fancu co'e cu mapti tu'a la'oi .Show.  .i xu
