@@ -47,7 +47,7 @@ data KPOp =
   -- | .i la'oi .'Jostolcru'. sinxa lo su'u troci pe'a lo nu jostolcru
   -- lo se me'oi .MXID. lo tavla kumfa pe'a je ke jai se .indika
   Jostolcru |
-  -- | .i la'oi .'ToheJostolcru'. sinxa lo su'u troci pe'a lo nu xruti
+  -- | ni'o la'oi .'ToheJostolcru'. sinxa lo su'u troci pe'a lo nu xruti
   -- fo lo ka co'e ja curmi lo nu lo se me'oi .MXID. cu zukte tu'a lo
   -- tavla kumfa pe'a je ke jai se .indika
   ToheJostolcru |
