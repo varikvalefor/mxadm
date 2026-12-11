@@ -139,7 +139,7 @@ exec t co = case sqlId co of {
     Benji n -> _;
     WKm kmop k m -> _;
     WKmn kmop k m n -> _;
-    WMNKumfaMap kpnop kf m n -> _;
+    WMNKumfaMap kmnop kf m n -> _;
     WPKumfaMap kpop kf m ->
       let recurse k = exec t $ CmaluOpP {op = WKm kpop k m} in
       mapM_ recurse $ mKumfa kf;
