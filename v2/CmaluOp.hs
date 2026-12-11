@@ -158,8 +158,7 @@ exec t co = case sqlId co of {
     mKumfa kf = filter (flip (kumfaPF kf) t) $ map kumfaId $ kumfa t;
 
     rapliP :: Bool -> IO ();
-    rapliP False = threadDelay _ >> exec t co;
-    rapliP True = pure ();
+    rapliP = bool (pure ()) $ threadDelay _ >> exec t co;
   };
 };
 
