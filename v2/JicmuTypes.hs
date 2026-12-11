@@ -63,5 +63,5 @@ cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
     c2@(_:_) -> nub $ cnita' (mt ++ cons) (najaisefacki c2 xs) c2;
   };
 
-  najaisefacki x = filter (not . flip elem x . fst);
+  najaisefacki x = filter $ not . flip elem x . fst;
 };
