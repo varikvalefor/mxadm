@@ -137,7 +137,7 @@ exec t co = case sqlId co of {
   Nothing -> wCninoSqlId t co >>= exec t;
   Just sqlId' -> case op co of {
     Benji n -> _;
-    WKm kpop k m -> _;
+    WKm kmop k m -> _;
     WKmn kpop k m n -> _;
     WMNKumfaMap kpnop kf m n -> _;
     WPKumfaMap kpop kf m ->
