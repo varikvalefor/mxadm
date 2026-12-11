@@ -26,6 +26,9 @@ import Control.Monad (
 import System.Random (
   randomRIO
   );
+import Data.Time.Clock (
+  getCurrentTime
+  );
 import Control.Concurrent (
   threadDelay
   );
@@ -179,7 +182,13 @@ exec t co = case sqlId co of {
     rapliP = bool (pure ()) $ threadDelay _ >> exec t co;
 
     jm :: IO ();
-    jm = _;
+    jm = do {
+      (detri :: Integer) <- _ <$> getCurrentTime;
+      cn <- SQL.open "mxadm.db";
+      SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (fromJust $ sqlId co, _ :: String, detri);
+      (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (fromJust $ sqlId co, detri);
+      if null v then jm else pure ();
+    };
   };
 };
 
