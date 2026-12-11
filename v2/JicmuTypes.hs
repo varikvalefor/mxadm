@@ -28,6 +28,8 @@ sequin = _;
 data Notci = Notci {
 };
 
+-- | ni'o la'oi .'Kumfa'. se ctaipe lo sinxa be lo tavla kumfa pe'a co
+-- me'oi .Matrix.
 data Kumfa = Kumfa {
   kumfaId :: KumfaId
 };
