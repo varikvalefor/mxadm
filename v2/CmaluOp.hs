@@ -44,7 +44,7 @@ data KPNOp =
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
 -- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo prenu
 data KPOp =
-  -- | .i la'oi .'Jostolcru'. sinxa lo su'u troci pe'a lo nu jostolcru
+  -- | ni'o la'oi .'Jostolcru'. sinxa lo su'u troci pe'a lo nu jostolcru
   -- lo se me'oi .MXID. lo tavla kumfa pe'a je ke jai se .indika
   Jostolcru |
   -- | ni'o la'oi .'ToheJostolcru'. sinxa lo su'u troci pe'a lo nu xruti
