@@ -154,9 +154,9 @@ exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
   Nothing -> wCninoSqlId t co >>= exec t;
   Just sqlId' -> rapliP =<< case op co of {
-    Benji n -> _;
-    WKm kmop k m -> _;
-    WKmn kmop k m n -> _;
+    Benji n -> jm >> _;
+    WKm kmop k m -> jm >> _;
+    WKmn kmop k m n -> jm >> _;
     WMNKumfaMap kmnop kf m n -> _;
     WPKumfaMap kmop kf m ->
       let recurse k = exec t $ CmaluOpP {op = WKm kmop k m} in
@@ -169,6 +169,9 @@ exec t co = case sqlId co of {
 
     rapliP :: Bool -> IO ();
     rapliP = bool (pure ()) $ threadDelay _ >> exec t co;
+
+    jm :: IO ();
+    jm = _;
   };
 };
 
