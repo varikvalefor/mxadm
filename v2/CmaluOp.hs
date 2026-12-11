@@ -75,7 +75,8 @@ data KumfaPF =
   -- gi ga je co'e gi ga je lo cmene be da cu cmima pe'a lo
   -- me'oi .TkrState. co'e gi su'o de poi ke'a cmima lo'i tavla kumfa
   -- klesi pe lo me'oi .TkrState. zo'u .indika lo du'u da cmima de
-  KpfKlesi [String];
+  KpfKlesi [String]
+  deriving (Read, Show, Eq);
 -- \^ TODO: .i ma drata je cu mapti
 
 -- | ni'o sa'u la'o zoi. @kumfaPF x@ .zoi. fancu je cu co'e ja se sinxa
