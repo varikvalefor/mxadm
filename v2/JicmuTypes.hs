@@ -37,7 +37,7 @@ data TkrState = TkrState {
   kumfaKlesi :: [(KumfaId, KumfaId)]
 }
 
--- | ni'o mapti le velci je se lidne fa lu ga jo da brode de di gi ga ja
+-- | ni'o mapti le velcki je se lidne fa lu ga jo da brode de di gi ga ja
 -- cmima di fa lo .orsi be da bei de gi su'o de xi re zo'u ga je da de
 -- xi re brode di gi de xi re de brode di
 -- .i la'o zoi. @cnita x xz@ .zoi. liste lo'i ro se brode be la'oi .@x@.
