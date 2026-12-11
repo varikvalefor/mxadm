@@ -45,10 +45,10 @@ data TkrState = TkrState {
 -- | ni'o mapti le velcki je se lidne fa lu ga jo da brode de di gi ga
 -- ja cmima di fa lo .orsi be da bei de gi su'o de xi re zo'u ga je da
 -- de xi re brode di gi de xi re de brode di
--- .i la'o zoi. @cnita x xz@ .zoi. liste lo'i ro se brode be la'oi .@x@.
--- bei la'oi .@xz@.
-cnita :: Eq a => a -> [(a, a)] -> [a];
-cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
+-- .i la'o zoi. @cnita x xz@ .zoi. liste lo'i ro co'e poi ke'a se brode
+-- lo su'o cmima be la'oi .@x@. bei la'oi .@xz@.
+cnita :: Eq a => [a] -> [(a, a)] -> [a];
+cnita = \b xs -> cnita' b xs $ map snd $ filter ((`elem` b) . fst) xs
   where {
   cnita' :: Eq a
          -- \| .i liste lo'i jai se facki
