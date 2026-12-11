@@ -53,6 +53,7 @@ cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
   cnita' :: Eq a
          -- \| .i liste lo'i jai se facki
          => [a]
+         -- \| .i liste lo'i jai cumki jenai jai se facki
          -> [(a,a)]
          -> [a]
          -> [a];
