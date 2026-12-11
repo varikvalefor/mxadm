@@ -51,6 +51,7 @@ cnita :: Eq a => a -> [(a, a)] -> [a];
 cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
   where {
   cnita' :: Eq a
+         -- \| .i liste lo'i jai se facki
          => [a]
          -> [(a,a)]
          -> [a]
