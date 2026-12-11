@@ -27,10 +27,14 @@ import System.Random (
   randomRIO
   );
 import Data.Time.Clock (
+  nominalDiffTimeToSeconds,
   getCurrentTime
   );
 import Control.Concurrent (
   threadDelay
+  );
+import Data.Time.Clock.POSIX (
+  utcTimeToPOSIXSeconds
   );
 import qualified Database.SQLite.Simple
   as SQL;
@@ -183,7 +187,7 @@ exec t co = case sqlId co of {
 
     jm :: IO ();
     jm = do {
-      (detri :: Integer) <- _ <$> getCurrentTime;
+      (detri :: Integer) <- (floor . (* 10 ^ 9) . nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds) <$> getCurrentTime;
       cn <- SQL.open "mxadm.db";
       SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (fromJust $ sqlId co, _ :: String, detri);
       (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (fromJust $ sqlId co, detri);
