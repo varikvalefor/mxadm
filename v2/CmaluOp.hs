@@ -70,7 +70,7 @@ data KumfaPF =
 -- \^ TODO: .i ma drata je cu mapti
 
 kumfaPF :: KumfaPF -> (KumfaId -> TkrState -> Bool);
-kumfaPF (KpfKlesi m) k t = elem k $ cnita m $ kumfaKlesi t;
+kumfaPF (KpfKlesi m) k = elem k . cnita m . kumfaKlesi;
 
 -- | ni'o sa'u la'oi .@CmaluOp@. se ctaipe lo co'e ja cmalu je ke jai
 -- .indika be lo co'e poi la'oi .MXADM. zu'edji pe'a tu'a ke'a
