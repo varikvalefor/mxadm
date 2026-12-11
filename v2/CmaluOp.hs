@@ -160,7 +160,7 @@ exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
   Nothing -> wCninoSqlId t co >>= exec t;
   Just sqlId' -> rapliP =<< case op co of {
-    Benji n -> jm >> _;
+    WK kop -> _;
     WKm kmop k m -> jm >> _;
     WKmn kmop k m n -> jm >> _;
     WMNKumfaMap kmnop kf m n ->
