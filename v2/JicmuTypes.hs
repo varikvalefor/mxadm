@@ -35,6 +35,9 @@ data Kumfa = Kumfa {
 data TkrState = TkrState {
   kumfa :: [Kumfa],
   kumfaKlesi :: [(KumfaId, KumfaId)]
+  -- \^ TODO: .i xu la'oi .Graph. zmadu fi le ka ce'u mapti ba'e le
+  -- proga  .i xu banzuka le ka ce'u mapti kei lo nu jmina pe'a fi lo'i
+  -- jai sarcu
 }
 
 -- | ni'o mapti le velcki je se lidne fa lu ga jo da brode de di gi ga
