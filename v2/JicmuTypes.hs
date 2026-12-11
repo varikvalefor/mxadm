@@ -55,6 +55,7 @@ cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
          => [a]
          -- \| .i liste lo'i jai cumki jenai jai se facki
          -> [(a,a)]
+         -- \| .i liste lo'i da'i se brode
          -> [a]
          -> [a];
   cnita' cons xs mt = case map snd $ filter (flip elem mt . fst) xs of {
