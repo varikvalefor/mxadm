@@ -1,3 +1,5 @@
+{-# LANGUAGE OverloadedStrings #-}
+
 module CmaluOp where
 
 import Data.Bool (
@@ -15,6 +17,9 @@ import JicmuTypes (
   kumfaKlesi,
   cnita
   );
+import Data.Maybe (
+  fromJust
+  );
 import Control.Monad (
   replicateM
   );
@@ -24,6 +29,10 @@ import System.Random (
 import Control.Concurrent (
   threadDelay
   );
+import qualified Database.SQLite.Simple
+  as SQL;
+import qualified Database.SQLite.Simple.FromRow
+  as SQL;
 
 data CmaluOpP = CmaluOpP {
   -- | ni'o ga jonai ga je ko'a goi la'o zoi. @sqlId x@ .zoi. du la'oi
@@ -178,7 +187,11 @@ wCninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
     recurse' c b = bool (wCninoSqlId t) return b c;
 
     jSql :: CmaluOpP -> IO Bool;
-    jSql = _;
+    jSql co = do {
+      sc <- SQL.open "mxadm.db";
+      cmene' :: [[String]] <- SQL.query sc "SELECT cmene FROM sezuhedji WHERE cmene = (?)" [fromJust $ sqlId co];
+      pure $ cmene' == [];
+    };
 
     c'f :: String -> CmaluOpP;
     c'f s = c {sqlId = Just s};
