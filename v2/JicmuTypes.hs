@@ -60,8 +60,8 @@ cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
          -> [a];
   cnita' cons xs mt = case map snd $ filter (flip elem mt . fst) xs of {
     [] -> mt ++ cons;
-    c2@(_:_) -> nub $ cnita' (mt ++ cons) (setMinus xs c2) c2;
+    c2@(_:_) -> nub $ cnita' (mt ++ cons) (setMinus1 xs c2) c2;
   };
 
-  setMinus x = flip $ filter $ not . flip elem x . fst;
+  setMinus1 z x = filter (not . flip elem x . fst) z;
 };
