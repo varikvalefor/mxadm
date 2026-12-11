@@ -187,10 +187,10 @@ wCninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
     recurse' c b = bool (wCninoSqlId t) return b c;
 
     jSql :: CmaluOpP -> IO Bool;
-    jSql co = do {
-      sc <- SQL.open "mxadm.db";
-      cmene' :: [[String]] <- SQL.query sc "SELECT cmene FROM sezuhedji WHERE cmene = (?)" [fromJust $ sqlId co];
-      pure $ cmene' == [];
+    jSql co = SQL.open "mxadm.db" >>= cpeduCmene >>= pure . null
+      where {
+        cpeduCmene :: SQL.Connection -> IO [[String]];
+        cpeduCmene sc = SQL.query sc "SELECT cmene FROM sezuhedji WHERE cmene = (?)" [fromJust $ sqlId co];
     };
 
     c'f :: String -> CmaluOpP;
