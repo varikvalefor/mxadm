@@ -160,8 +160,7 @@ wCninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
     cunsoPe'a = replicateM 12 $ randomRIO ('!', '~');
 
     recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
-    recurse' _ False = wCninoSqlId t c;
-    recurse' c True = return c;
+    recurse' c b = (if b then wCninoSqlId t else return) c;
 
     jSql :: CmaluOpP -> IO Bool;
     jSql = _;
