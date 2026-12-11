@@ -51,6 +51,9 @@ data KPOp =
   -- fo lo ka co'e ja curmi lo nu lo se me'oi .MXID. cu zukte tu'a lo
   -- tavla kumfa pe'a je ke jai se .indika
   ToheJostolcru |
+  -- | ni'o la'oi .'Invite'. sinxa lo su'u troci pe'a lo nu benji lo
+  -- vi'ecpe notci... no'u lo notci poi ke'a jai filri'a lo nu ko'a goi
+  -- lo se me'oi .MXID. cu pagzu'e pe'a lo tavla kumfa pe'a... ku'o ko'a
   Invite;
 
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
