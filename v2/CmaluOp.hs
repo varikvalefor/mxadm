@@ -1,5 +1,8 @@
 module CmaluOp where
 
+import Data.Bool (
+  bool
+  );
 import JicmuTypes (
   Notci,
   MXID,
@@ -170,7 +173,7 @@ wCninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
     cunsoPe'a = replicateM 12 $ randomRIO ('!', '~');
 
     recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
-    recurse' c b = (if b then wCninoSqlId t else return) c;
+    recurse' c b = bool (wCninoSqlId t) return b c;
 
     jSql :: CmaluOpP -> IO Bool;
     jSql = _;
