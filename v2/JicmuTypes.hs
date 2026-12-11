@@ -51,10 +51,10 @@ cnita :: Eq a => a -> [(a, a)] -> [a];
 cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
   where {
   cnita' :: Eq a
-          => [a]
-          -> [(a,a)]
-          -> [a]
-          -> [a];
+         => [a]
+         -> [(a,a)]
+         -> [a]
+         -> [a];
   cnita' cons xs mt = case map snd $ filter (flip elem mt . fst) xs of {
     [] -> mt ++ cons;
     c2@(_:_) -> nub $ cnita' (mt ++ cons) (najaisefacki c2 xs) c2;
