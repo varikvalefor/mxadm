@@ -197,6 +197,7 @@ wCninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
     recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
     recurse' c b = bool (wCninoSqlId t) return b c;
 
+    -- \| TODO: .i xu sarcu
     jSql :: CmaluOpP -> IO Bool;
     jSql co = SQL.open "mxadm.db" >>= cpeduCmene >>= pure . null
       where {
