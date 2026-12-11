@@ -126,7 +126,7 @@ data CmaluOp =
   --
   -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KPOp'. cu
   -- jai filri'a lo nu jimpe
-  KPKumfaMap KPOp KumfaPF MXID;
+  WPKumfaMap KPOp KumfaPF MXID;
 
 -- | ni'o sa'u ga ce'o ko'a goi la'o zoi. @exec t c@ .zoi. troci pe'a
 -- tu'a lo se sinxa be la'oi .@c@. gi ga jonai ga je .indika lo du'u
@@ -140,7 +140,7 @@ exec t co = case sqlId co of {
     WKm kpop k m -> _;
     WKmn kpop k m n -> _;
     WMNKumfaMap kpnop kf m n -> _;
-    KPKumfaMap kpop kf m ->
+    WPKumfaMap kpop kf m ->
       let recurse k = exec t $ CmaluOpP {op = WKm kpop k m} in
       mapM_ recurse $ mKumfa kf;
   } where {
