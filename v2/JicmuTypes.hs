@@ -60,6 +60,8 @@ cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
           -> [a];
   cnita' corns xs mt = case map snd $ filter (\x -> fst x `elem` mt) xs of {
     [] -> mt ++ corns;
-    corns2@(_:_) -> nub $ cnita' (mt ++ corns) (filter (not . flip elem corns2 . fst) xs) corns2;
+    corns2@(_:_) -> nub $ cnita' (mt ++ corns) (najaisefacki corns2 xs) corns2;
   };
+
+  najaisefacki x z = filter (not . flip elem x . fst) z
 };
