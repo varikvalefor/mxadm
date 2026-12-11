@@ -78,6 +78,8 @@ data KumfaPF =
   KpfKlesi [String];
 -- \^ TODO: .i ma drata je cu mapti
 
+-- | ni'o sa'u la'o zoi. @kumfaPF x@ .zoi. fancu je cu co'e ja se sinxa
+-- la'oi .@x@.
 kumfaPF :: KumfaPF -> (KumfaId -> TkrState -> Bool);
 kumfaPF (KpfKlesi m) k = elem k . cnita m . kumfaKlesi;
 
