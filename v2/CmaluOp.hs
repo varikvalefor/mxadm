@@ -44,7 +44,6 @@ data KPNOp =
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
 -- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo prenu
 data KPOp =
-  SetVlipa |
   Jostolcru |
   ToheJostolcru |
   Invite;
