@@ -74,6 +74,8 @@ data KPOp =
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
 -- tavla kumfa pe'a be'o poi ke'a na mapti tu'a lo steci be lo prenu
 data KOp =
+  -- | ni'o la'oi .@Benji@. sinxa lo su'u troci pe'a lo nu benji lo
+  -- notci je ke jai se .indika
   Benji Notci |
   GetPowerLevels |
   SetPowerLevels;
