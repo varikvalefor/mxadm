@@ -74,6 +74,7 @@ data KPOp =
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
 -- tavla kumfa pe'a be'o poi ke'a na mapti tu'a lo steci be lo prenu
 data KOp =
+  Benji Notci |
   GetPowerLevels |
   SetPowerLevels;
 
@@ -101,9 +102,14 @@ kumfaPF (KpfKlesi m) k = elem k . cnita m . kumfaKlesi;
 -- lo me'oi .database. fe tu'a lo porsi be lo da'i fasnu... kei kei je
 -- le ka ce'u mapti lo su'u pluja fa lo se ctaipe be ce'u
 data CmaluOp =
-  -- | ni'o la'o zoi. @Benji n@ .zoi. sinxa lo su'u benji lo notci je ke
-  -- jai se .indika be tu'a la'oi .@n@.
-  Benji Notci |
+  -- | ni'o la .varik. cu zu'edji tu'a lo su'u la'oi .@WKOp@. mapti
+  -- vrici  .i ku'i la .varik. cu jinvi le du'u la'oi .@WKOp@. jai
+  -- filri'a lo nu zukte lo me'oi .'KOp'. kei je ke jai steci be lo
+  -- tavla kumfa pe'a
+  --
+  -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KOp'. cu
+  -- jai filri'a lo nu jimpe
+  WK KOp |
   -- | ni'o la .varik. cu zu'edji tu'a lo su'u la'oi .@WKmn@. mapti
   -- vrici  .i ku'i la .varik. cu jinvi le du'u la'oi .@WKmn@. jai
   -- filri'a lo nu zukte lo me'oi .'KPNOp'. kei je ke jai steci be lo
