@@ -18,6 +18,9 @@ import Control.Monad (
 import System.Random (
   randomRIO
   );
+import Control.Concurrent (
+  threadDelay
+  );
 
 data CmaluOpP = CmaluOpP {
   -- | ni'o ga jonai ga je ko'a goi la'o zoi. @sqlId x@ .zoi. du la'oi
@@ -135,19 +138,23 @@ data CmaluOp =
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
   Nothing -> wCninoSqlId t co >>= exec t;
-  Just sqlId' -> case op co of {
+  Just sqlId' -> rapliP =<< case op co of {
     Benji n -> _;
     WKm kmop k m -> _;
     WKmn kmop k m n -> _;
     WMNKumfaMap kmnop kf m n -> _;
     WPKumfaMap kmop kf m ->
       let recurse k = exec t $ CmaluOpP {op = WKm kmop k m} in
-      mapM_ recurse $ mKumfa kf;
+      mapM_ recurse (mKumfa kf) >> pure True;
   } where {
     -- \| ni'o la .varik. cu jinvi le du'u zo'oi .m. cmavlaka'i
     -- zo mapti
     mKumfa :: KumfaPF -> [KumfaId];
     mKumfa kf = filter (flip (kumfaPF kf) t) $ map kumfaId $ kumfa t;
+
+    rapliP :: Bool -> IO ();
+    rapliP False = threadDelay _ >> exec t co;
+    rapliP True = pure ();
   };
 };
 
