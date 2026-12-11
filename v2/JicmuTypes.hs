@@ -48,18 +48,18 @@ data TkrState = TkrState {
 -- .i la'o zoi. @cnita x xz@ .zoi. liste lo'i ro se brode be la'oi .@x@.
 -- bei la'oi .@xz@.
 cnita :: Eq a => a -> [(a, a)] -> [a];
-cnita = \b -> nub . cnita' [] b
+cnita = \b xs -> cnita' [b] xs $ map snd $ filter ((== b) . fst) xs
   where {
   cnita' :: Eq a
           -- \| .i liste lo'i jai se facki
           -- .i jinvi le du'u to'e filri'a lo su'u co'e ja cimni rapli
           -- pe'a
           => [a]
-          -> a
           -> [(a,a)]
+          -> [a]
           -> [a];
-  cnita' buf b xs = concatMap (rf . snd) $ filter ((== b) . fst) xs
-    where {
-      rf z = if elem z buf then [] else z : cnita' (z:buf) z xs;
+  cnita' corns xs mt = case map snd $ filter (\x -> fst x `elem` mt) xs of {
+    [] -> mt ++ corns;
+    corns2@(_:_) -> nub $ cnita' (mt ++ corns) (filter (not . flip elem corns2 . fst) xs) corns2;
   };
 };
