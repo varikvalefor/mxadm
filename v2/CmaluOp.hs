@@ -76,7 +76,8 @@ data KPOp =
   -- | ni'o la'oi .'Invite'. sinxa lo su'u troci pe'a lo nu benji lo
   -- vi'ecpe notci... no'u lo notci poi ke'a jai filri'a lo nu ko'a goi
   -- lo se me'oi .MXID. cu pagzu'e pe'a lo tavla kumfa pe'a... ku'o ko'a
-  Invite;
+  Invite
+  deriving (Show, Eq, Read);
 
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
 -- tavla kumfa pe'a be'o poi ke'a na mapti tu'a lo steci be lo prenu
