@@ -158,8 +158,7 @@ data CmaluOp =
   --
   -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KPOp'. cu
   -- jai filri'a lo nu jimpe
-  WPKumfaMap KPOp KumfaPF MXID
-  deriving (Show, Eq, Read);
+  WPKumfaMap KPOp KumfaPF MXID;
 
 -- | ni'o sa'u ga ce'o ko'a goi la'o zoi. @exec t c@ .zoi. troci pe'a
 -- tu'a lo se sinxa be la'oi .@c@. gi ga jonai ga je .indika lo du'u
