@@ -83,7 +83,8 @@ data KPOp =
 data KOp =
   -- | ni'o la'oi .@Benji@. sinxa lo su'u troci pe'a lo nu benji lo
   -- notci je ke jai se .indika
-  Benji Notci;
+  Benji Notci
+  deriving (Show, Eq, Read);
 
 -- | ni'o la'oi .KumfaPF. mapti lo fancu be lo'i cmene be lo tavla kumfa
 -- pe'a be'o bei lo'i me'oi .boolean.
