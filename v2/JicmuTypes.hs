@@ -26,7 +26,7 @@ sequin = _;
 -- | ni'o la'oi .Notci. se ctaipe lo notci je ke se benji be fu
 -- la'oi .Matrix.
 data Notci = Notci {
-};
+} deriving (Show, Eq, Read);
 
 -- | ni'o la'oi .'Kumfa'. se ctaipe lo sinxa be lo tavla kumfa pe'a co
 -- me'oi .Matrix.
