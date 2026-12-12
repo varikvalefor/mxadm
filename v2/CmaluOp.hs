@@ -201,13 +201,18 @@ exec t co = case sqlId co of {
 -- me'oi .database. gi ga jonai ga je snada gi me'oi .pure. lo cmene be
 -- fi lo me'oi .database. gi tu'a la'o zoi. @jmOp x@ .zoi.
 jmOp :: CmaluOp -> IO CmaluOpP;
-jmOp co = do {
-  (detri :: Integer) <- floor . (* 10 ^ 9) . sds <$> getCurrentTime;
-  cmene <- replicateM 12 $ randomRIO ('!', '~');
-  cn <- SQL.open "mxadm.db";
-  SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cmene, show co, detri);
-  (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cmene, detri);
-  null v & bool (jmOp co) (pure CmaluOpP {op = co, sqlId = Just cmene});
-} where {
+jmOp co = temci >>= \t -> cninoCmene >>= \c -> f t c =<< SQL.open "mxadm.db"
+  where {
+  temci :: IO Integer;
+  temci = floor . (* 10 ^ 9) . sds <$> getCurrentTime;
   sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
+
+  cninoCmene :: IO String;
+  cninoCmene = replicateM 12 $ randomRIO ('!', '~');
+
+  f detri cmene cn = do {
+    SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cmene, show co, detri);
+    (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cmene, detri);
+    null v & bool (jmOp co) (pure CmaluOpP {op = co, sqlId = Just cmene});
+  };
 };
