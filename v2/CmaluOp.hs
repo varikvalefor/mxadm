@@ -52,7 +52,7 @@ data CmaluOpP = CmaluOpP {
   -- ke na'e ke temci porsi ke'e zukte pe'a tu'a lo se ke co'e ja cpedu
   sqlId :: Maybe String,
   op :: CmaluOp
-};
+} deriving (Show, Eq, Read);
 
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
 -- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo prenu... je
