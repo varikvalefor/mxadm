@@ -198,6 +198,7 @@ exec t co = case sqlId co of {
       if null v then jm else pure ();
     } where {
       sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
+    };
   };
 };
 
