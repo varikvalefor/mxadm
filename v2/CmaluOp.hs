@@ -169,19 +169,8 @@ data CmaluOp =
 -- cusku fi le me'oi .database. fe lo se du'u tolsti
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
-  Nothing -> jm >>= exec t
+  Nothing -> jmOp (op co) >>= exec t
     where {
-    jm :: IO CmaluOpP;
-    jm = do {
-      (detri :: Integer) <- floor . (* 10 ^ 9) . sds <$> getCurrentTime;
-      cmene <- replicateM 12 $ randomRIO ('!', '~');
-      cn <- SQL.open "mxadm.db";
-      SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (fromJust $ sqlId co, _ :: String, detri);
-      (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (fromJust $ sqlId co, detri);
-      if null v then jm else pure co {sqlId = Just cmene};
-    } where {
-      sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
-    }
   };
   Just sqlId' -> rapliP =<< case op co of {
     WK kop -> _;
@@ -202,6 +191,22 @@ exec t co = case sqlId co of {
     rapliP :: Bool -> IO ();
     rapliP = bool (pure ()) $ threadDelay (30 * 10 ^ 6) >> exec t co;
   };
+};
+
+-- | ni'o sa'u la'o zoi. @jmOp x@ .zoi. jai rinka ga ce'o lo nu
+-- troci pe'a lo nu jmina pe'a lo jai .indika be tu'a la'oi .@x@. lo
+-- me'oi .database. gi ga jonai ga je snada gi me'oi .pure. lo cmene be
+-- fi lo me'oi .database. gi tu'a la'o zoi. @jmOp x@ .zoi.
+jmOp :: CmaluOp -> IO CmaluOpP;
+jmOp co = do {
+  (detri :: Integer) <- floor . (* 10 ^ 9) . sds <$> getCurrentTime;
+  cmene <- replicateM 12 $ randomRIO ('!', '~');
+  cn <- SQL.open "mxadm.db";
+  SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cmene, _ :: String, detri);
+  (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cmene, detri);
+  if null v then jmOp co else pure CmaluOpP {op = co, sqlId = Just cmene};
+} where {
+  sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
 };
 
 -- | ni'o sa'u la'o zoi. @wCninoSqlId x@ .zoi. jai rinka lo nu facki
