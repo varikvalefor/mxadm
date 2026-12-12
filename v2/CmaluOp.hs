@@ -26,6 +26,9 @@ import Control.Monad (
 import System.Random (
   randomRIO
   );
+import Data.Function (
+  (&)
+  );
 import Data.Time.Clock (
   nominalDiffTimeToSeconds,
   getCurrentTime
@@ -204,7 +207,7 @@ jmOp co = do {
   cn <- SQL.open "mxadm.db";
   SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cmene, _ :: String, detri);
   (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cmene, detri);
-  if null v then jmOp co else pure CmaluOpP {op = co, sqlId = Just cmene};
+  null v & bool (jmOp co) (pure CmaluOpP {op = co, sqlId = Just cmene});
 } where {
   sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
 };
