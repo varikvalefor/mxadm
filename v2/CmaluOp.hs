@@ -169,11 +169,24 @@ data CmaluOp =
 -- cusku fi le me'oi .database. fe lo se du'u tolsti
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
-  Nothing -> wCninoSqlId t co >>= exec t;
+  Nothing -> jm >>= \c -> exec t co {sqlId = Just c}
+    where {
+    jm :: IO String;
+    jm = do {
+      (detri :: Integer) <- floor . (* 10 ^ 9) . sds <$> getCurrentTime;
+      cmene <- replicateM 12 $ randomRIO ('!', '~');
+      cn <- SQL.open "mxadm.db";
+      SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (fromJust $ sqlId co, _ :: String, detri);
+      (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (fromJust $ sqlId co, detri);
+      if null v then jm else pure cmene;
+    } where {
+      sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
+    }
+  };
   Just sqlId' -> rapliP =<< case op co of {
     WK kop -> _;
-    WKm kmop k m -> jm >> _;
-    WKmn kmop k m n -> jm >> _;
+    WKm kmop k m -> _;
+    WKmn kmop k m n -> _;
     WMNKumfaMap kmnop kf m n ->
       let recurse k = exec t $ CmaluOpP {op = WKmn kmnop k m n, sqlId = Nothing} in
       mapM_ recurse (mKumfa kf) >> pure True;
