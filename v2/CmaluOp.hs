@@ -169,16 +169,16 @@ data CmaluOp =
 -- cusku fi le me'oi .database. fe lo se du'u tolsti
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
-  Nothing -> jm >>= \c -> exec t co {sqlId = Just c}
+  Nothing -> jm >>= exec t
     where {
-    jm :: IO String;
+    jm :: IO CmaluOpP;
     jm = do {
       (detri :: Integer) <- floor . (* 10 ^ 9) . sds <$> getCurrentTime;
       cmene <- replicateM 12 $ randomRIO ('!', '~');
       cn <- SQL.open "mxadm.db";
       SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (fromJust $ sqlId co, _ :: String, detri);
       (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (fromJust $ sqlId co, detri);
-      if null v then jm else pure cmene;
+      if null v then jm else pure co {sqlId = Just cmene};
     } where {
       sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
     }
@@ -201,17 +201,6 @@ exec t co = case sqlId co of {
 
     rapliP :: Bool -> IO ();
     rapliP = bool (pure ()) $ threadDelay (30 * 10 ^ 6) >> exec t co;
-
-    jm :: IO ();
-    jm = do {
-      (detri :: Integer) <- floor . (* 10 ^ 9) . sds <$> getCurrentTime;
-      cn <- SQL.open "mxadm.db";
-      SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (fromJust $ sqlId co, _ :: String, detri);
-      (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (fromJust $ sqlId co, detri);
-      if null v then jm else pure ();
-    } where {
-      sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
-    };
   };
 };
 
