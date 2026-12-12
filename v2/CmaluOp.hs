@@ -210,9 +210,9 @@ jmOp co = temci >>= \t -> cninoCmene >>= \c -> troci t c =<< SQL.open "mxadm.db"
   cninoCmene :: IO String;
   cninoCmene = replicateM 12 $ randomRIO ('!', '~');
 
-  troci detri cmene cn = do {
-    SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cmene, show co, detri);
-    (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cmene, detri);
-    null v & bool (jmOp co) (pure CmaluOpP {op = co, sqlId = Just cmene});
+  troci detri cm cn = do {
+    SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cm, show co, detri);
+    (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cm, detri);
+    null v & bool (jmOp co) (pure CmaluOpP {op = co, sqlId = Just cm});
   };
 };
