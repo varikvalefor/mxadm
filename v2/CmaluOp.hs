@@ -205,7 +205,7 @@ jmOp co = do {
   (detri :: Integer) <- floor . (* 10 ^ 9) . sds <$> getCurrentTime;
   cmene <- replicateM 12 $ randomRIO ('!', '~');
   cn <- SQL.open "mxadm.db";
-  SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cmene, show co :: String, detri);
+  SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cmene, show co, detri);
   (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cmene, detri);
   null v & bool (jmOp co) (pure CmaluOpP {op = co, sqlId = Just cmene});
 } where {
