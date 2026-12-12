@@ -175,7 +175,7 @@ exec t co = case sqlId co of {
     WKm kmop k m -> jm >> _;
     WKmn kmop k m n -> jm >> _;
     WMNKumfaMap kmnop kf m n ->
-      let recurse k = exec t $ CmaluOpP {op = WKmn kmnop k m n} in
+      let recurse k = exec t $ CmaluOpP {op = WKmn kmnop k m n; cmene = Nothing} in
       mapM_ recurse (mKumfa kf) >> pure True;
     WPKumfaMap kmop kf m ->
       let recurse k = exec t $ CmaluOpP {op = WKm kmop k m} in
