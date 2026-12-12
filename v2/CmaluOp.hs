@@ -211,29 +211,3 @@ jmOp co = do {
 } where {
   sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
 };
-
--- | ni'o sa'u la'o zoi. @wCninoSqlId x@ .zoi. jai rinka lo nu facki
--- ko'a goi lo cnino cmene be lo se sinxa be la'oi .@x@. ce'o cu jmina
--- pe'a lo jai .indika be tu'a la'oi .@x@... lu'u joi tu'a ko'a lo
--- me'oi .database. ce'o cu me'oi .'pure'. lo versiio be la'oi .@x@.
--- be'o poi ke'a jai .indika tu'a ko'a
-wCninoSqlId :: TkrState -> CmaluOpP -> IO CmaluOpP;
-wCninoSqlId t c = fmap c'f cunsoPe'a >>= \c' -> jSql c' >>= recurse' c'
-  where {
-    cunsoPe'a :: IO String;
-    cunsoPe'a = replicateM 12 $ randomRIO ('!', '~');
-
-    recurse' :: CmaluOpP -> Bool -> IO CmaluOpP;
-    recurse' = flip $ bool (wCninoSqlId t) pure;
-
-    -- \| TODO: .i xu sarcu
-    jSql :: CmaluOpP -> IO Bool;
-    jSql co = SQL.open "mxadm.db" >>= cpeduCmene >>= pure . null
-      where {
-        cpeduCmene :: SQL.Connection -> IO [[String]];
-        cpeduCmene sc = SQL.query sc "SELECT cmene FROM sezuhedji WHERE cmene = (?)" [fromJust $ sqlId co];
-    };
-
-    c'f :: String -> CmaluOpP;
-    c'f s = c {sqlId = Just s};
-};
