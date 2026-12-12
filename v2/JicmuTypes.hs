@@ -32,7 +32,7 @@ data Notci = Notci {
 -- me'oi .Matrix.
 data Kumfa = Kumfa {
   kumfaId :: KumfaId
-};
+} deriving (Show, Eq, Read);
 
 data TkrState = TkrState {
   kumfa :: [Kumfa],
