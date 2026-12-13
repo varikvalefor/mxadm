@@ -211,9 +211,11 @@ jmOp co = join $ troci <$> temci <*> cninoCmene <*> SQL.open "mxadm.db"
   cninoCmene :: IO String;
   cninoCmene = replicateM 12 $ randomRIO ('!', '~');
 
-  troci detri cm cn = do {
-    SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cm, show co, detri);
-    (v :: [[String]]) <- SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cm, detri);
-    null v & bool (jmOp co) (pure CmaluOpP {op = co, sqlId = Just cm});
+  troci detri cm cn = jmn >> query >>= bool (jmOp co) cnino . null
+  where {
+    jmn = SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cm, show co, detri);
+    cnino = pure CmaluOpP {op = co, sqlId = Just cm};
+    query :: IO [[String]];
+    query = SQL.query cn "SELECT cmene FROM sezuhedji WHERE cmene = (?) AND [detri-co-tolsti] = (?)" (cm, detri);
   };
 };
