@@ -21,7 +21,8 @@ import Data.Maybe (
   fromJust
   );
 import Control.Monad (
-  replicateM
+  replicateM,
+  join
   );
 import System.Random (
   randomRIO
@@ -201,7 +202,7 @@ exec t co = case sqlId co of {
 -- me'oi .database. gi ga jonai ga je snada gi me'oi .pure. lo cmene be
 -- fi lo me'oi .database. gi tu'a la'o zoi. @jmOp x@ .zoi.
 jmOp :: CmaluOp -> IO CmaluOpP;
-jmOp co = temci >>= \t -> cninoCmene >>= \c -> troci t c =<< SQL.open "mxadm.db"
+jmOp co = join $ troci <$> temci <*> cninoCmene <*> SQL.open "mxadm.db"
   where {
   temci :: IO Integer;
   temci = floor . (* 10 ^ 9) . sds <$> getCurrentTime;
