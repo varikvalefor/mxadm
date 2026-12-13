@@ -213,6 +213,7 @@ jmOp co = join $ troci <$> temci <*> cninoCmene <*> SQL.open "mxadm.db"
   cninoCmene :: IO String;
   cninoCmene = replicateM 12 $ randomRIO ('!', '~');
 
+  troci :: Integer -> String -> SQL.Connection -> IO CmaluOpP;
   troci detri cm cn = jmn >> query >>= bool (jmOp co) cnino . null
   where {
     jmn = SQL.execute cn "INSERT INTO sezuhedji (cmene, velcki, [detri-co-tolsti]) VALUES ((?), (?), (?))" (cm, show co, detri);
