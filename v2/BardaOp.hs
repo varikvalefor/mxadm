@@ -90,7 +90,7 @@ data SeCpedu =
 data BardaOpP = BardaOpP {
   op :: SeCpedu,
   cpedu :: MXID,
-  cpeduNotci :: NotciId
+  cpeduNotci :: Notci
 };
 
 type OpQueue = [CmaluOpP];
