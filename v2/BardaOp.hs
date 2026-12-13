@@ -136,3 +136,5 @@ exec' t = either (cond . map (exec' t . Right . (:[]))) r
 
 exec :: TkrState -> BardaOpP -> IO (Maybe ErrorCode);
 exec t = exec' t . queue;
+-- \^ TODO: .i xu mapti fa lo nu jmina pe'a lo jai .indika lo
+-- me'oi .database.
