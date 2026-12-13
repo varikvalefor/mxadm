@@ -23,8 +23,11 @@ retrieve = _;
 lupe :: TkrState -> IO ();
 lupe t = retrieve t >>= mapM_ (exec t) >> threadDelay 30000 >> main;
 
+zastiState :: IO TkrState;
+zastiState = _;
+
 main :: IO ();
-main = plegg _ >> _ >>= \t -> cmaluOps t >> lupe t
+main = plegg _ >> zastiState >>= \t -> cmaluOps t >> lupe t
   where {
     cmaluOps :: TkrState -> IO ();
     cmaluOps t = (_ :: IO [CmaluOpP]) >>= mapM_ (CmaluOp.exec t);
