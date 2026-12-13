@@ -71,6 +71,7 @@ data SeCpedu =
   -- | .i rinka lo nu benji lo me'oi .RoboCop. pixra... ce'o zo'e pe zoi
   -- glibau. Ain't shit. .glibau.
   Thanks |
+  -- | .i rinka lo nu benji le me'oi .Dazz. pixra
   Brick |
   -- | .i la'oi .Help. jai rinka lo nu benji lo notci je ke jai
   -- .indika be tu'a lo notci je ke mapti be la'oi .MXADM.
