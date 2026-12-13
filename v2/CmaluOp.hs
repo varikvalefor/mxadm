@@ -205,8 +205,10 @@ jmOp :: CmaluOp -> IO CmaluOpP;
 jmOp co = join $ troci <$> temci <*> cninoCmene <*> SQL.open "mxadm.db"
   where {
   temci :: IO Integer;
-  temci = floor . (* 10 ^ 9) . sds <$> getCurrentTime;
-  sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
+  temci = floor . (* 10 ^ 9) . sds <$> getCurrentTime
+    where {
+      sds = nominalDiffTimeToSeconds . utcTimeToPOSIXSeconds;
+  };
 
   cninoCmene :: IO String;
   cninoCmene = replicateM 12 $ randomRIO ('!', '~');
