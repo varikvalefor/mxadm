@@ -13,7 +13,7 @@ import JicmuTypes (
   MXID
   );
 import Control.Concurrent (threadDelay);
-import System.OpenBSD.Plegg (plegg);
+import System.OpenBSD.Plegg (plegg, Promise(..));
 
 import qualified CmaluOp;
 
@@ -27,8 +27,12 @@ zastiState :: IO TkrState;
 zastiState = _;
 
 main :: IO ();
-main = plegg _ >> zastiState >>= \t -> cmaluOps t >> lupe t
+main = plegg p >> zastiState >>= \t -> cmaluOps t >> lupe t
   where {
     cmaluOps :: TkrState -> IO ();
     cmaluOps t = (_ :: IO [CmaluOpP]) >>= mapM_ (CmaluOp.exec t);
+
+    p = [Stdio,
+         RPath, WPath, CPath, Flock,
+         INet, Dns];
 };
