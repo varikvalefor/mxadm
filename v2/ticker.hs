@@ -4,13 +4,13 @@
 import BardaOp (BardaOpP, exec);
 import CmaluOp (CmaluOpP);
 import JicmuTypes (
-  Notci,
-  MXID,
-  NotciId,
-  KumfaId,
   ErrorCode,
   TkrState,
-  sequin
+  NotciId,
+  KumfaId,
+  sequin,
+  Notci,
+  MXID
   );
 import Control.Concurrent (threadDelay);
 import System.OpenBSD.Plegg (plegg);
