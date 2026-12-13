@@ -173,9 +173,7 @@ data CmaluOp =
 -- cusku fi le me'oi .database. fe lo se du'u tolsti
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
-  Nothing -> jmOp (op co) >>= exec t
-    where {
-  };
+  Nothing -> jmOp (op co) >>= exec t;
   Just sqlId' -> rapliP =<< case op co of {
     WK kop -> _;
     WKm kmop k m -> _;
