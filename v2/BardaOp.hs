@@ -132,6 +132,7 @@ exec' t = either (cond . map (exec' t . Right . (:[]))) r
   r :: OpQueue -> IO (Maybe ErrorCode);
   r [] = pure Nothing;
   r (x:xs) = _ x >>= maybe (r xs) pure
+  -- \^ TODO: .i xu cadga fa lo nu me'oi .database. ningau pe'a
 };
 
 exec :: TkrState -> BardaOpP -> IO (Maybe ErrorCode);
