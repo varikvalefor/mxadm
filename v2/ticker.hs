@@ -7,6 +7,8 @@ import JicmuTypes (Notci, MXID, NotciId, KumfaId, ErrorCode, TkrState, sequin);
 import Control.Concurrent (threadDelay);
 import System.OpenBSD.Plegg (plegg);
 
+import qualified CmaluOp;
+
 retrieve :: TkrState -> IO [BardaOpP];
 retrieve = _;
 
@@ -17,5 +19,5 @@ main :: IO ();
 main = plegg _ >> _ >>= \t -> cmaluOps t >> lupe t
   where {
     cmaluOps :: TkrState -> IO ();
-    cmaluOps = _;
+    cmaluOps t = (_ :: IO [CmaluOpP]) >>= mapM_ (CmaluOp.exec t);
 };
