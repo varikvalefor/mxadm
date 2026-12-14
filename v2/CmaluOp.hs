@@ -59,7 +59,7 @@ data CmaluOpP = CmaluOpP {
 } deriving (Show, Eq, Read);
 
 -- | ni'o sa'u la'oi .KOp. se ctaipe lo sinxa be lo rinka be tu'a lo
--- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo prenu... je
+-- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo se me'oi .MXID... je
 -- poi lo su'o namcu cu co'e ja jai sarcu tu'a ke'a
 data KPNOp =
   -- | ni'o la'oi .@SetPowerLevel@. jai rinka lo nu bixygau pe'a lo se
