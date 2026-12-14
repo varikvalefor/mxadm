@@ -69,7 +69,8 @@ data KPNOp =
   deriving (Show, Eq, Read);
 
 -- | ni'o sa'u la'oi .KMOp. se ctaipe lo sinxa be lo rinka be tu'a lo
--- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo se me'oi .MXID.
+-- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo se
+-- me'oi .MXID.
 data KMOp =
   -- | ni'o la'oi .'Jostolcru'. sinxa lo su'u troci pe'a lo nu jostolcru
   -- lo se me'oi .MXID. lo tavla kumfa pe'a je ke jai se .indika
