@@ -123,19 +123,16 @@ queue theOp = case op theOp of {
   Help -> _;
 };
 
-exec' :: TkrState -> Either Desync OpQueue -> IO (Maybe ErrorCode);
-exec' t = either (cond . sequence . map (exec' t . Right . (:[]))) r
+exec' :: TkrState -> Either Desync OpQueue -> IO ();
+exec' t = either (mapM_ (exec' t . Right . (:[]))) r
   where {
-  cond :: IO [Maybe ErrorCode] -> IO (Maybe ErrorCode);
-  cond = _;
-
-  r :: OpQueue -> IO (Maybe ErrorCode);
-  r [] = pure Nothing;
-  r (x:xs) = _ x >>= maybe (r xs) pure;
+  r :: OpQueue -> IO ();
+  r [] = pure ();
+  r (x:xs) = _ x >>= \t -> if t then r xs else r $ x:xs;
   -- \^ TODO: .i djica lo nu me'oi .database. ningau pe'a
 };
 
-exec :: TkrState -> BardaOpP -> IO (Maybe ErrorCode);
+exec :: TkrState -> BardaOpP -> IO ();
 exec t b = jm b >> exec' t (queue b)
   where {
     -- \| .i jmina pe'a fi lo me'oi .database.
