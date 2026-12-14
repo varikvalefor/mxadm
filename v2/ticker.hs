@@ -34,6 +34,9 @@ lupe t = cnino t >>= mapM_ (exec t) >> sipna >> lupe t
 zastiState :: IO TkrState;
 zastiState = _;
 
+-- | ni'o sa'u la'oi .@main@. jai rinka lo nu jundi lo lidne je ke
+-- me'oi .database. jai se djica je cu rapli pe'a ke tcidu je se jai se
+-- zukte pe'a lo cnino je notci
 main :: IO ();
 main = plegg p >> zastiState >>= \t -> xruti t >> lupe t
   where {
