@@ -17,11 +17,11 @@ import System.OpenBSD.Plegg (plegg, Promise(..));
 
 import qualified CmaluOp;
 
-retrieve :: TkrState -> IO [BardaOpP];
-retrieve = _;
+cnino :: TkrState -> IO [BardaOpP];
+cnino = _;
 
 lupe :: TkrState -> IO ();
-lupe t = retrieve t >>= mapM_ (exec t) >> sipna >> lupe t
+lupe t = cnino t >>= mapM_ (exec t) >> sipna >> lupe t
   where {
     sipna = threadDelay (15 * 10 ^ 9)
 };
