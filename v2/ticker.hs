@@ -28,7 +28,7 @@ cnino = _;
 lupe :: TkrState -> IO ();
 lupe t = cnino t >>= mapM_ (exec t) >> sipna >> lupe t
   where {
-    sipna = threadDelay $ 15 * 10 ^ 9
+    sipna = threadDelay $ 15 * 10 ^ 9;
 };
 
 zastiState :: IO TkrState;
