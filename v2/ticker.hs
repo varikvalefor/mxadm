@@ -37,6 +37,9 @@ zastiState = _;
 zastiCmalu :: IO [CmaluOpP];
 zastiCmalu = _;
 
+-- | ni'o la'oi .@zastiBarda@. me'oi .pure. lo'i me'oi .'BardaOp'. poi
+-- lo me'oi .database. cu jai .indika lo du'u cadga fa lo nu zukte tu'a
+-- ke'a
 zastiBarda :: IO [BardaOpP];
 zastiBarda = _;
 
