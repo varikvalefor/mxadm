@@ -17,6 +17,11 @@ import System.OpenBSD.Plegg (plegg, Promise(..));
 
 import qualified CmaluOp;
 
+-- | ni'o la'oi .@cnino@. me'oi .pure. lo porsi be fi lo'i co'e poi lo
+-- notci cu jai .indika lo du'u lo prenu cu djica tu'a ke'a je poi lo nu
+-- facki tu'a ke'a cu se lidne lo lidne je nu tcidu lo notci
+--
+-- .i la'oi .@cnino@. na srana lo me'oi .database.
 cnino :: TkrState -> IO [BardaOpP];
 cnino = _;
 
