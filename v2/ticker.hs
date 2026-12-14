@@ -57,6 +57,6 @@ main = plegg p >> zastiState >>= \t -> xruti t >> lupe t
         cmaluOps t = zastiCmalu >>= mapM_ (CmaluOp.exec t);
 
         bardaOps :: TkrState -> IO ();
-        bardaOps t = (zastiBarda :: IO [BardaOpP]) >>= mapM_ (exec t);
+        bardaOps t = (zastiBarda) >>= mapM_ (exec t);
     };
 };
