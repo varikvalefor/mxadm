@@ -68,9 +68,9 @@ data KPNOp =
   SetPowerLevel
   deriving (Show, Eq, Read);
 
--- | ni'o sa'u la'oi .KPOp. se ctaipe lo sinxa be lo rinka be tu'a lo
+-- | ni'o sa'u la'oi .KMOp. se ctaipe lo sinxa be lo rinka be tu'a lo
 -- tavla kumfa pe'a be'o poi ke'a mapti tu'a lo steci be lo se me'oi .MXID.
-data KPOp =
+data KMOp =
   -- | ni'o la'oi .'Jostolcru'. sinxa lo su'u troci pe'a lo nu jostolcru
   -- lo se me'oi .MXID. lo tavla kumfa pe'a je ke jai se .indika
   Jostolcru |
@@ -140,12 +140,12 @@ data CmaluOp =
   -- filri'a lo nu zukte lo me'oi .'KPNOp'. kei je ke jai steci be lo
   -- se me'oi .MXID. joi lo tavla kumfa pe'a
   --
-  -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KPOp'. cu
+  -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KMOp'. cu
   -- jai filri'a lo nu jimpe
   --
   -- .i la .varik. cu jinvi le du'u la'oi .WKm. joi zo'e cu jai filri'a
   -- lo smimlu be tu'a la'oi .'map'.
-  WKm KPOp KumfaId MXID |
+  WKm KMOp KumfaId MXID |
   -- | ni'o la .varik. cu zu'edji tu'a lo su'u la'oi .'WMNKumfaMap'.
   -- mapti vrici  .i ku'i la .varik. cu jinvi le du'u
   -- la'oi .'WMNKumfaMap'. jai filri'a lo nu zukte lo me'oi .'KPNOp'.
@@ -158,13 +158,13 @@ data CmaluOp =
   WMNKumfaMap KPNOp KumfaPF MXID Integer |
   -- | ni'o la .varik. cu zu'edji tu'a lo su'u la'oi .'KPKumfaMap'.
   -- mapti vrici  .i ku'i la .varik. cu jinvi le du'u
-  -- la'oi .'KPKumfaMap'. jai filri'a lo nu zukte lo me'oi .'KPOp'. kei
+  -- la'oi .'KPKumfaMap'. jai filri'a lo nu zukte lo me'oi .'KMOp'. kei
   -- je ke jai steci be lo se me'oi .MXID... joi lo su'o pa tavla kumfa
   -- pe'a... je ke mapti be tu'a lo me'oi .'KumfaPF'.
   --
-  -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KPOp'. cu
+  -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KMOp'. cu
   -- jai filri'a lo nu jimpe
-  WPKumfaMap KPOp KumfaPF MXID
+  WPKumfaMap KMOp KumfaPF MXID
   deriving (Show, Eq, Read);
 
 -- | ni'o sa'u ga ce'o ko'a goi la'o zoi. @exec t c@ .zoi. troci pe'a
