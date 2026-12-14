@@ -169,9 +169,10 @@ data CmaluOp =
   deriving (Show, Eq, Read);
 
 -- | ni'o sa'u ga ce'o ko'a goi la'o zoi. @exec t c@ .zoi. troci pe'a
--- tu'a lo se sinxa be la'oi .@c@. tu'a lo jaspu pe la'oi .@t@. gi ga jonai ga je .indika lo du'u
--- fliba tu'a la'oi .@c@. gi rapli pe'a fa tu'a ko'a gi tolsti... je cu
--- cusku fi le me'oi .database. fe lo se du'u tolsti
+-- tu'a lo se sinxa be la'oi .@c@. tu'a lo jaspu pe la'oi .@t@. gi ga
+-- jonai ga je .indika lo du'u fliba tu'a la'oi .@c@. gi rapli pe'a fa
+-- tu'a ko'a gi tolsti... je cu cusku fi le me'oi .database. fe lo se
+-- du'u tolsti
 exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
   Nothing -> jmOp (op co) >>= exec t;
