@@ -180,10 +180,10 @@ exec t co = case sqlId co of {
     WKm kmop k m -> _;
     WKmn kmop k m n -> _;
     WMNKumfaMap kmnop kf m n ->
-      let recurse k = exec t $ CmaluOpP {op = WKmn kmnop k m n, sqlId = Nothing} in
+      let recurse k = exec t $ cn $ WKmn kmnop k m n in
       mapM_ recurse (mKumfa kf) >> pure True;
     WPKumfaMap kmop kf m ->
-      let recurse k = exec t $ CmaluOpP {op = WKm kmop k m, sqlId = Nothing} in
+      let recurse k = exec t $ cn $ WKm kmop k m in
       mapM_ recurse (mKumfa kf) >> pure True;
   } where {
     -- \| ni'o la .varik. cu jinvi le du'u zo'oi .m. cmavlaka'i
@@ -193,6 +193,9 @@ exec t co = case sqlId co of {
 
     rapliP :: Bool -> IO ();
     rapliP = bool (pure ()) $ threadDelay (30 * 10 ^ 6) >> exec t co;
+
+    cn :: CmaluOp -> CmaluOpP;
+    cn x = CmaluOpP {op = x, sqlId = Nothing};
   };
 };
 
