@@ -37,6 +37,9 @@ zastiState = _;
 zastiCmalu :: IO [CmaluOpP];
 zastiCmalu = _;
 
+zastiBarda :: IO [BardaOpP];
+zastiBarda = _;
+
 -- | ni'o sa'u la'oi .@main@. jai rinka lo nu jundi lo lidne je ke
 -- me'oi .database. jai se djica je cu rapli pe'a ke tcidu je se jai se
 -- zukte pe'a lo cnino je notci
@@ -54,6 +57,6 @@ main = plegg p >> zastiState >>= \t -> xruti t >> lupe t
         cmaluOps t = zastiCmalu >>= mapM_ (CmaluOp.exec t);
 
         bardaOps :: TkrState -> IO ();
-        bardaOps t = (_ :: IO [BardaOpP]) >>= mapM_ (exec t);
+        bardaOps t = (zastiBarda :: IO [BardaOpP]) >>= mapM_ (exec t);
     };
 };
