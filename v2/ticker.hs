@@ -21,7 +21,10 @@ retrieve :: TkrState -> IO [BardaOpP];
 retrieve = _;
 
 lupe :: TkrState -> IO ();
-lupe t = retrieve t >>= mapM_ (exec t) >> threadDelay (15 * 10 ^ 9) >> lupe t;
+lupe t = retrieve t >>= mapM_ (exec t) >> sipna >> lupe t
+  where {
+    sipna = threadDelay (15 * 10 ^ 9)
+};
 
 zastiState :: IO TkrState;
 zastiState = _;
