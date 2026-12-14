@@ -29,6 +29,10 @@ zastiState = _;
 main :: IO ();
 main = plegg p >> zastiState >>= \t -> xruti t >> lupe t
   where {
+    p = [Stdio,
+         RPath, WPath, CPath, Flock,
+         INet, Dns];
+
     xruti :: TkrState -> IO ();
     xruti t = cmaluOps t >> bardaOps t
       where {
@@ -38,8 +42,4 @@ main = plegg p >> zastiState >>= \t -> xruti t >> lupe t
         bardaOps :: TkrState -> IO ();
         bardaOps t = (_ :: IO [BardaOpP]) >>= mapM_ (exec t);
     };
-
-    p = [Stdio,
-         RPath, WPath, CPath, Flock,
-         INet, Dns];
 };
