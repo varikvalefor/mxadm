@@ -25,6 +25,9 @@ import qualified CmaluOp;
 cnino :: TkrState -> IO [BardaOpP];
 cnino = _;
 
+-- | ni'o sa'u la'oi .@lupe@. jai rinka lo nu tcidu lo cnino je notci
+-- ce'o cu zutke pe'a tu'a lo mapti... je cu rapli pe'a zukte pe'a 
+-- la'oi .@lupe@.
 lupe :: TkrState -> IO ();
 lupe t = cnino t >>= mapM_ (exec t) >> sipna >> lupe t
   where {
