@@ -27,13 +27,17 @@ zastiState :: IO TkrState;
 zastiState = _;
 
 main :: IO ();
-main = plegg p >> zastiState >>= \t -> cmaluOps t >> bardaOps t >> lupe t
+main = plegg p >> zastiState >>= \t -> xruti t >> lupe t
   where {
-    cmaluOps :: TkrState -> IO ();
-    cmaluOps t = (_ :: IO [CmaluOpP]) >>= mapM_ (CmaluOp.exec t);
+    xruti :: TkrState -> IO ();
+    xruti t = cmaluOps t >> bardaOps t
+      where {
+        cmaluOps :: TkrState -> IO ();
+        cmaluOps t = (_ :: IO [CmaluOpP]) >>= mapM_ (CmaluOp.exec t);
 
-    bardaOps :: TkrState -> IO ();
-    bardaOps t = (_ :: IO [BardaOpP]) >>= mapM_ (exec t);
+        bardaOps :: TkrState -> IO ();
+        bardaOps t = (_ :: IO [BardaOpP]) >>= mapM_ (exec t);
+    };
 
     p = [Stdio,
          RPath, WPath, CPath, Flock,
