@@ -21,11 +21,11 @@ import System.OpenBSD.Plegg (plegg, Promise(..));
 import qualified BardaOp;
 import qualified CmaluOp;
 
--- | ni'o la'oi .@cninoNotci@. me'oi .pure. lo porsi be fi lo'i notci
+-- | ni'o ga naja co'e gi la'o zoi. @cninoNotci t@ .zoi. me'oi .pure. lo porsi be fi lo'i notci
 -- poi lo nu facki tu'a ke'a cu se lidne lo lidne je nu tcidu lo
 -- notci... ku'o je cu jai rinka lo nu jmina pe'a lo notci lo
 -- me'oi .database.
-cninoNotci :: IO [Notci];
+cninoNotci :: TkrState -> IO [Notci];
 cninoNotci = _;
 
 -- | ni'o la'o zoi @cninoOps t@ .zoi. me'oi .pure. lo porsi be fi lo'i
@@ -35,7 +35,7 @@ cninoNotci = _;
 --
 -- .i la'oi .@cninoOps t@. na srana lo me'oi .database.
 cninoOps :: TkrState -> IO [BardaOpP];
-cninoOps = \t -> catMaybes . map BardaOp.parse <$> cninoNotci;
+cninoOps = \t -> catMaybes . map BardaOp.parse <$> cninoNotci t;
 
 -- | ni'o sa'u la'oi .@lupe@. jai rinka lo nu tcidu lo cnino je notci
 -- ce'o cu zutke pe'a tu'a lo mapti... je cu rapli pe'a zukte pe'a 
