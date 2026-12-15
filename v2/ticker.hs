@@ -64,16 +64,12 @@ main = plegg p >> zastiState >>= wZasti
 
     wZasti :: Maybe TkrState -> IO ();
     wZasti Nothing = cninoState >>= wZasti . Just;
-    wZasti (Just t) = xruti t >> lupe t
+    wZasti (Just t) = cmaluOps t >> bardaOps t >> lupe t
       where {
-      xruti :: TkrState -> IO ();
-      xruti t = cmaluOps t >> bardaOps t
-        where {
-          cmaluOps :: TkrState -> IO ();
-          cmaluOps t = zastiCmalu >>= mapM_ (CmaluOp.exec t);
+        cmaluOps :: TkrState -> IO ();
+        cmaluOps t = zastiCmalu >>= mapM_ (CmaluOp.exec t);
 
-          bardaOps :: TkrState -> IO ();
-          bardaOps t = zastiBarda >>= mapM_ (exec t);
-      };
-  };
+        bardaOps :: TkrState -> IO ();
+        bardaOps t = zastiBarda >>= mapM_ (exec t);
+    };
 };
