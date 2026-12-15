@@ -139,3 +139,9 @@ exec t b = jm b >> exec' t (queue b)
     jm :: BardaOpP -> IO ();
     jm = _;
 };
+
+-- | ni'o ga jonai ga je la'oi .@x@. jai .indika lo du'u djica tu'a ko'a
+-- goi lo me'oi .'BardaOpP'. gi la'o zoi. @parse x@ .zoi. me'oi .'Just'.
+-- @x@. gi la'o zoi. @parse x@ .zoi. du la'oi .'Nothing'.
+parse :: Notci -> Maybe BardaOpP;
+parse = _;

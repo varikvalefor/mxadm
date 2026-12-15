@@ -18,6 +18,7 @@ import Data.Maybe (
 import Control.Concurrent (threadDelay);
 import System.OpenBSD.Plegg (plegg, Promise(..));
 
+import qualified BardaOp;
 import qualified CmaluOp;
 
 -- | ni'o la'o zoi @cninoOps t@ .zoi. me'oi .pure. lo porsi be fi lo'i
@@ -27,7 +28,7 @@ import qualified CmaluOp;
 --
 -- .i la'oi .@cninoOps t@. na srana lo me'oi .database.
 cninoOps :: TkrState -> IO [BardaOpP];
-cninoOps = \t -> catMaybes . _ <$> (_ :: IO [Notci]);
+cninoOps = \t -> catMaybes . map BardaOp.parse <$> (_ :: IO [Notci]);
 
 -- | ni'o sa'u la'oi .@lupe@. jai rinka lo nu tcidu lo cnino je notci
 -- ce'o cu zutke pe'a tu'a lo mapti... je cu rapli pe'a zukte pe'a 
