@@ -149,5 +149,5 @@ parse x = case (Notci.body x) of {
   Nothing -> Nothing;
   Just bd -> if take (length pfx) bd == pfx then _ else Nothing;
 } where {
-    pfx = "!mxadm ";
+  pfx = "!mxadm ";
 };
