@@ -144,4 +144,7 @@ exec t b = jm b >> exec' t (queue b)
 -- goi lo me'oi .'BardaOpP'. gi la'o zoi. @parse x@ .zoi. me'oi .'Just'.
 -- @x@. gi la'o zoi. @parse x@ .zoi. du la'oi .'Nothing'.
 parse :: Notci -> Maybe BardaOpP;
-parse = \x -> if take (5 + 2) _ == "!mxadm " then _ else Nothing;
+parse = \x -> if take (length pfx) _ == pfx then _ else Nothing
+  where {
+    pfx = "!mxadm ";
+};
