@@ -2,11 +2,13 @@
 
 module CmaluOp where
 
+import Notci (
+  Notci
+  );
 import Data.Bool (
   bool
   );
 import JicmuTypes (
-  Notci,
   MXID,
   NotciId,
   KumfaId,

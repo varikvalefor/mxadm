@@ -1,6 +1,7 @@
 -- ni'o cipra
 -- .i la .varik. na birti
 
+import Notci (Notci);
 import BardaOp (BardaOpP, exec);
 import CmaluOp (CmaluOpP);
 import JicmuTypes (
@@ -9,7 +10,6 @@ import JicmuTypes (
   NotciId,
   KumfaId,
   sequin,
-  Notci,
   MXID
   );
 import Data.Maybe (

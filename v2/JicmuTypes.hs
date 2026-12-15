@@ -24,17 +24,6 @@ data ErrorCode =
 sequin :: IO [Maybe ErrorCode] -> IO (Maybe ErrorCode)
 sequin = _;
 
--- | ni'o la'oi .Notci. se ctaipe lo notci je ke se benji be fu
--- la'oi .Matrix.
-data Notci = Notci {
-  -- | .i ro da poi ke'a ctaipe la'oi .@Notci@. zo'u lo me'oi .@json@.
-  -- be da cu du ja sinxa lo notci je ke se sinxa be da
-  --
-  -- .i cusku le me zo ja co'e ki'u zo'e joi le su'u vo'a na birti lo
-  -- du'u lo notci cu lerpoi ji kau cu sucta
-  json :: BS8.ByteString
-} deriving (Show, Eq, Read);
-
 -- | ni'o la'oi .'Kumfa'. se ctaipe lo sinxa be lo tavla kumfa pe'a co
 -- me'oi .Matrix.
 data Kumfa = Kumfa {
