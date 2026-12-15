@@ -128,7 +128,7 @@ exec' t = either (mapM_ (exec' t . Right . (:[]))) r
   where {
   r :: OpQueue -> IO ();
   r [] = pure ();
-  r (x:xs) = _ x >>= \t -> if t then r xs else r $ x:xs;
+  r (x:xs) = _ x >>= \t -> if t then _ >> r xs else r $ x:xs;
   -- \^ TODO: .i djica lo nu me'oi .database. ningau pe'a
 };
 
