@@ -64,7 +64,7 @@ data SeCpedu =
   -- la'o zoi. @Verify m makcu@ .zoi. jai rinka lo nu benji lo vi'ecpe
   -- notci pe lo makcu ke tavla kumfa pe'a gi ko'a jai rinka lo nu benji
   -- lo vi'ecpe notci pe lo na'e makcu ke tavla kumfa pe'a
-  Verify MXID |
+  Verify MXID Bool |
   -- | .i la'oi .Hoot. jai rinka lo nu benji lo cunso pe'a je ke cmima
   -- be le liste pe la .varik.
   Hoot |
@@ -116,7 +116,7 @@ queue theOp = case op theOp of {
   Unban p k -> _;
   Kick p k -> _;
   Mute p k -> _;
-  Verify p -> _;
+  Verify p makcu -> _;
   Hoot -> _;
   Thanks -> _;
   Brick -> _;
