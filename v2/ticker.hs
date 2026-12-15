@@ -12,6 +12,9 @@ import JicmuTypes (
   Notci,
   MXID
   );
+import Data.Maybe (
+  catMaybes
+  );
 import Control.Concurrent (threadDelay);
 import System.OpenBSD.Plegg (plegg, Promise(..));
 
@@ -24,7 +27,7 @@ import qualified CmaluOp;
 --
 -- .i la'oi .@cninoOps t@. na srana lo me'oi .database.
 cninoOps :: TkrState -> IO [BardaOpP];
-cninoOps = _;
+cninoOps = \t -> catMaybes . _ <$> (_ :: IO [Notci]);
 
 -- | ni'o sa'u la'oi .@lupe@. jai rinka lo nu tcidu lo cnino je notci
 -- ce'o cu zutke pe'a tu'a lo mapti... je cu rapli pe'a zukte pe'a 
