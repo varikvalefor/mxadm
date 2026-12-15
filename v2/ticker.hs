@@ -17,19 +17,19 @@ import System.OpenBSD.Plegg (plegg, Promise(..));
 
 import qualified CmaluOp;
 
--- | ni'o la'o zoi @cnino t@ .zoi. me'oi .pure. lo porsi be fi lo'i co'e
+-- | ni'o la'o zoi @cninoOps t@ .zoi. me'oi .pure. lo porsi be fi lo'i co'e
 -- poi lo notci cu jai .indika lo du'u lo prenu cu djica tu'a ke'a je
 -- poi lo nu facki tu'a ke'a cu se lidne lo lidne je nu tcidu lo notci
 --
--- .i la'oi .@cnino t@. na srana lo me'oi .database.
-cnino :: TkrState -> IO [BardaOpP];
-cnino = _;
+-- .i la'oi .@cninoOps t@. na srana lo me'oi .database.
+cninoOps :: TkrState -> IO [BardaOpP];
+cninoOps = _;
 
 -- | ni'o sa'u la'oi .@lupe@. jai rinka lo nu tcidu lo cnino je notci
 -- ce'o cu zutke pe'a tu'a lo mapti... je cu rapli pe'a zukte pe'a 
 -- la'oi .@lupe@.
 lupe :: TkrState -> IO ();
-lupe t = cnino t >>= mapM_ (exec t) >> sipna >> lupe t
+lupe t = cninoOps t >>= mapM_ (exec t) >> sipna >> lupe t
   where {
     sipna = threadDelay $ 15 * 10 ^ 9;
 };
