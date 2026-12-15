@@ -68,8 +68,8 @@ data SeCpedu =
   -- | .i la'oi .Hoot. jai rinka lo nu benji lo cunso pe'a je ke cmima
   -- be le liste pe la .varik.
   Hoot |
-  -- | .i rinka lo nu benji zo'e pe lo me'oi .RoboCop. pixra... ge'u ce'o zo'e pe zoi
-  -- glibau. Ain't shit. .glibau.
+  -- | .i rinka lo nu benji zo'e pe lo me'oi .RoboCop. pixra... ge'u
+  -- ce'o zo'e pe zoi glibau. Ain't shit. .glibau.
   Thanks |
   -- | .i rinka lo nu benji le me'oi .Dazz. pixra
   Brick |
