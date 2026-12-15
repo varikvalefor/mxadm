@@ -112,7 +112,7 @@ kumfaPF (KpfKlesi m) k = elem k . cnita m . kumfaKlesi;
 -- | ni'o sa'u la'oi .@CmaluOp@. se ctaipe lo co'e ja cmalu je ke jai
 -- .indika be lo co'e poi la'oi .MXADM. zu'edji pe'a tu'a ke'a
 --
--- .i la'oi .@CmaluOp@. frica la'o zoi. 'BardaOp.BardaOp'. .zoi. ni'i
+-- .i la'oi .@CmaluOp@. frica la'o zoi. 'BardaOp.BardaOp' .zoi. ni'i
 -- joi le su'u vo'a zmadu ko'a le ka ce'u mapti lo su'u skicu fi
 -- lo me'oi .database. fe tu'a lo porsi be lo da'i fasnu... kei kei je
 -- le ka ce'u mapti lo su'u pluja fa lo se ctaipe be ce'u
