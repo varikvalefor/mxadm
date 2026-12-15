@@ -37,6 +37,9 @@ lupe t = cnino t >>= mapM_ (exec t) >> sipna >> lupe t
 zastiState :: IO (Maybe TkrState);
 zastiState = _;
 
+cninoState :: IO TkrState;
+cninoState = _;
+
 -- | ni'o la'oi .@zastiBarda@. me'oi .pure. lo'i me'oi .'CmaluOpP'. poi
 -- lo me'oi .database. cu jai .indika lo du'u cadga fa lo nu zukte tu'a
 -- ke'a
@@ -60,7 +63,7 @@ main = plegg p >> zastiState >>= wZasti
          INet, Dns];
 
     wZasti :: Maybe TkrState -> IO ();
-    wZasti Nothing = _ >>= wZasti . Just;
+    wZasti Nothing = cninoState >>= wZasti . Just;
     wZasti (Just t) = xruti t >> lupe t
       where {
       xruti :: TkrState -> IO ();
