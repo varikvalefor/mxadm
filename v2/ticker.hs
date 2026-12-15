@@ -68,20 +68,18 @@ zastiBarda = _;
 -- me'oi .database. jai se djica je cu rapli pe'a ke tcidu je se jai se
 -- zukte pe'a lo cnino je notci
 main :: IO ();
-main = plegg p >> zastiState >>= wZasti
+main = plegg p >> state >>= \t -> cmaluOps t >> bardaOps t >> lupe t
   where {
     p = [Stdio,
          RPath, WPath, CPath, Flock,
          INet, Dns];
 
-    wZasti :: Maybe TkrState -> IO ();
-    wZasti Nothing = cninoState >>= wZasti . Just;
-    wZasti (Just t) = cmaluOps t >> bardaOps t >> lupe t
-      where {
-        cmaluOps :: TkrState -> IO ();
-        cmaluOps t = zastiCmalu >>= mapM_ (CmaluOp.exec t);
+    state :: IO TkrState;
+    state = zastiState >>= maybe cninoState pure;
 
-        bardaOps :: TkrState -> IO ();
-        bardaOps t = zastiBarda >>= mapM_ (exec t);
-    };
+    cmaluOps :: TkrState -> IO ();
+    cmaluOps t = zastiCmalu >>= mapM_ (CmaluOp.exec t);
+
+    bardaOps :: TkrState -> IO ();
+    bardaOps t = zastiBarda >>= mapM_ (exec t);
 };
