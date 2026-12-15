@@ -124,7 +124,7 @@ data CmaluOp =
   --
   -- .i la .varik. cu jinvi le du'u lo velski be lo me'oi .'KOp'. cu
   -- jai filri'a lo nu jimpe
-  WK KOp |
+  WK KOp KumfaId |
   -- | ni'o la .varik. cu zu'edji tu'a lo su'u la'oi .@WKmn@. mapti
   -- vrici  .i ku'i la .varik. cu jinvi le du'u la'oi .@WKmn@. jai
   -- filri'a lo nu zukte lo me'oi .'KPNOp'. kei je ke jai steci be lo
@@ -177,7 +177,7 @@ exec :: TkrState -> CmaluOpP -> IO ();
 exec t co = case sqlId co of {
   Nothing -> jmOp (op co) >>= exec t;
   Just sqlId' -> rapliP =<< case op co of {
-    WK kop -> _;
+    WK kop k -> _;
     WKm kmop k m -> _;
     WKmn kmop k m n -> _;
     WMNKumfaMap kmnop kf m n ->
