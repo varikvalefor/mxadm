@@ -11,3 +11,6 @@ data Notci = Notci {
   -- du'u lo notci cu lerpoi ji kau cu sucta
   json :: BS8.ByteString
 } deriving (Show, Eq, Read);
+
+body :: Notci -> Maybe String;
+body = _;

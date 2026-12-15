@@ -1,6 +1,6 @@
 module BardaOp where
 
-import Notci (Notci);
+import Notci (Notci, body);
 import CmaluOp (CmaluOpP);
 import Data.Either (Either, either);
 import JicmuTypes (MXID, ErrorCode, NotciId, TkrState);
@@ -145,7 +145,9 @@ exec t b = jm b >> exec' t (queue b)
 -- goi lo me'oi .'BardaOpP'. gi la'o zoi. @parse x@ .zoi. me'oi .'Just'.
 -- @x@. gi la'o zoi. @parse x@ .zoi. du la'oi .'Nothing'.
 parse :: Notci -> Maybe BardaOpP;
-parse = \x -> if take (length pfx) _ == pfx then _ else Nothing
-  where {
+parse x = case (Notci.body x) of {
+  Nothing -> Nothing;
+  Just bd -> if take (length pfx) bd == pfx then _ else Nothing;
+} where {
     pfx = "!mxadm ";
 };
