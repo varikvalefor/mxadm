@@ -34,7 +34,7 @@ lupe t = cnino t >>= mapM_ (exec t) >> sipna >> lupe t
     sipna = threadDelay $ 15 * 10 ^ 9;
 };
 
-zastiState :: IO TkrState;
+zastiState :: IO (Maybe TkrState);
 zastiState = _;
 
 -- | ni'o la'oi .@zastiBarda@. me'oi .pure. lo'i me'oi .'CmaluOpP'. poi
@@ -53,19 +53,24 @@ zastiBarda = _;
 -- me'oi .database. jai se djica je cu rapli pe'a ke tcidu je se jai se
 -- zukte pe'a lo cnino je notci
 main :: IO ();
-main = plegg p >> zastiState >>= \t -> xruti t >> lupe t
+main = plegg p >> zastiState >>= wZasti
   where {
     p = [Stdio,
          RPath, WPath, CPath, Flock,
          INet, Dns];
 
-    xruti :: TkrState -> IO ();
-    xruti t = cmaluOps t >> bardaOps t
+    wZasti :: Maybe TkrState -> IO ();
+    wZasti Nothing = _ >>= wZasti . Just;
+    wZasti (Just t) = xruti t >> lupe t
       where {
-        cmaluOps :: TkrState -> IO ();
-        cmaluOps t = zastiCmalu >>= mapM_ (CmaluOp.exec t);
+      xruti :: TkrState -> IO ();
+      xruti t = cmaluOps t >> bardaOps t
+        where {
+          cmaluOps :: TkrState -> IO ();
+          cmaluOps t = zastiCmalu >>= mapM_ (CmaluOp.exec t);
 
-        bardaOps :: TkrState -> IO ();
-        bardaOps t = zastiBarda >>= mapM_ (exec t);
-    };
+          bardaOps :: TkrState -> IO ();
+          bardaOps t = zastiBarda >>= mapM_ (exec t);
+      };
+  };
 };
