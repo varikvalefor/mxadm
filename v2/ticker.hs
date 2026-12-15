@@ -37,6 +37,9 @@ lupe t = cnino t >>= mapM_ (exec t) >> sipna >> lupe t
 zastiState :: IO TkrState;
 zastiState = _;
 
+-- | ni'o la'oi .@zastiBarda@. me'oi .pure. lo'i me'oi .'CmaluOpP'. poi
+-- lo me'oi .database. cu jai .indika lo du'u cadga fa lo nu zukte tu'a
+-- ke'a
 zastiCmalu :: IO [CmaluOpP];
 zastiCmalu = _;
 
