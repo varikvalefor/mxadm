@@ -35,7 +35,7 @@ cninoNotci = _;
 --
 -- .i la'oi .@cninoOps t@. na srana lo me'oi .database.
 cninoOps :: TkrState -> IO [BardaOpP];
-cninoOps = \t -> catMaybes . map BardaOp.parse <$> (cninoNotci :: IO [Notci]);
+cninoOps = \t -> catMaybes . map BardaOp.parse <$> (cninoNotci);
 
 -- | ni'o sa'u la'oi .@lupe@. jai rinka lo nu tcidu lo cnino je notci
 -- ce'o cu zutke pe'a tu'a lo mapti... je cu rapli pe'a zukte pe'a 
