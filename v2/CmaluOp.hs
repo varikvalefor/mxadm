@@ -221,9 +221,9 @@ jmOp co = join $ troci <$> temci <*> cninoCmene <*> SQL.open "mxadm.db"
   cninoCmene = replicateM 12 $ randomRIO ('!', '~');
 
   troci :: Integer -> String -> SQL.Connection -> IO CmaluOpP;
-  troci detri cm cn = xuSnadaJmina >>= bool (jmOp co) cnino
+  troci detri cm cn = xuSnadaJmina >>= bool (jmOp co) (pure cnino)
   where {
-    cnino = pure CmaluOpP {op = co, sqlId = Just (cm, detri)};
+    cnino = CmaluOpP {op = co, sqlId = Just (cm, detri)};
 
     xuSnadaJmina :: IO Bool;
     xuSnadaJmina = jmn >> fmap null maptis
