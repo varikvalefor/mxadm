@@ -47,6 +47,15 @@ import qualified Database.SQLite.Simple
 import qualified Database.SQLite.Simple.FromRow
   as SQL;
 
+-- | ni'o sa'u lo me'oi .@CmaluOpP@. cu vasru pe'a lo me'oi .'CmaluOpP'.
+-- je cu zmadu fi le ka ce'u jai filri'a lo nu me'oi .database. morji
+-- lo du'u ma kau co'e ja mulno
+--
+-- .i sa'u nai ru'e ro da poi ke'a ctaipe la'oi .@CmaluOpP@. zo'u ga je
+-- lo me'oi .'op'. be da cu co'e ja sinxa lo jai se zu'edji gi ga jonai
+-- ko'a goi lo me'oi .'sqlId'. be da cu du la'oi .'Nothing'. gi ga je
+-- ko'a me'oi .'Just'. lo me'oi .database. ke co'e ja cmene be lo co'e
+-- ja se sinxa be lo me'oi .'op'. be da
 data CmaluOpP = CmaluOpP {
   -- | ni'o ga jonai ga je ko'a goi la'o zoi. @sqlId x@ .zoi. du la'oi
   -- .'Nothing'. gi mapti fa lo nu zbasu lo cnino je ke cmene be lo se
