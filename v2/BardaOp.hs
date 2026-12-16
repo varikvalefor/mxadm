@@ -133,6 +133,9 @@ exec' t = either (mapM_ (exec' t . Right . (:[]))) r
   -- \^ TODO: .i djica lo nu me'oi .database. ningau pe'a
 };
 
+-- | ni'o la'o zoi. @exec t b@ .zoi. jai rinka ga ce'o lo nu troci tu'a
+-- la'oi .@b@. tu'a la'oi .@t@. gi ga jonai ga je snada tu'a la'oi .@b@.
+-- gi tolsti gi rapli pe'a zukte tu'a vo'a
 exec :: TkrState -> BardaOpP -> IO ();
 exec t b = jm b >> exec' t (queue b)
   where {
