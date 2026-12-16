@@ -8,6 +8,7 @@ data PowerLevels = PowerLevels {
   ban :: Int,
   invite :: Int,
   historical :: Int,
+  kick :: Int,
   events_default :: Int,
   vrici :: [(String, Int)],
   -- | ni'o ro da poi ke'a ctaipe la'oi .@PowerLevels@. zo'u ro de poi
