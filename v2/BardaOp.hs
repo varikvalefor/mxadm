@@ -4,7 +4,7 @@ import Notci (Notci, body);
 import CmaluOp (CmaluOpP);
 import Data.Bool (bool);
 import Data.Either (Either, either);
-import JicmuTypes (MXID, ErrorCode, NotciId, TkrState, TicketKlesi);
+import JicmuTypes (MXID, ErrorCode, NotciId, TkrState, TicketKlesi, KumfaId);
 
 -- | ni'o sa'u ro da poi ke'a ctaipe la'oi .SeCpedu. zo'u da sinxa lo
 -- te tcidu se cpedu pe'a je ke se benji be fu la'oi .Matrix.
@@ -19,6 +19,10 @@ data SeCpedu =
   -- ko'a... be'o noi ke'a srana zo'e je lo
   -- mu'oi glibau. power level .glibau.
   Ticket MXID TicketKlesi |
+  -- | .i sa'u ga naja co'e gi la'o zoi. @TicketTolsti m k@ .zoi. jai
+  -- rinka lo nu tolsti tu'a lo me'oi .ticket. pe la'oi .@k@. je cu
+  -- vimcu pe'a la'oi .@k@. lo liste be lo'i co'e ja na'e mulno
+  TicketTolsti MXID KumfaId |
   -- | .i la'o zoi. @Ban m krinu@ .zoi. mapti tu'a lo konkatena be zoi
   -- zoi. !mxadm yesreallyban .zoi. bei lo valsi bitmu lerfu bei la'oi
   -- .@m@. bei lo valsi bitmu lerfu bei la'oi .krinu.
@@ -120,6 +124,7 @@ type Desync = [CmaluOpP];
 queue :: BardaOpP -> Either Desync OpQueue;
 queue theOp = case op theOp of {
   Ticket p k -> _;
+  TicketTolsti m k -> _;
   Ban p k -> _;
   Unban p k -> _;
   Kick p k -> _;
