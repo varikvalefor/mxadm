@@ -27,6 +27,12 @@ data Kumfa = Kumfa {
   kumfaId :: KumfaId
 } deriving (Show, Eq, Read);
 
+data TicketKlesi =
+  VerifyTik |
+  ModeratorTik |
+  IncidentTik |
+  TestTik;
+
 data Ticket = Ticket {
   -- | ni'o la'o zoi. @sesrana_mxid t@ .zoi. liste lo'i me'oi .MXID. be
   -- lo co'e ja prenu je ke se srana be lo se sinxa be la'oi .@t@.

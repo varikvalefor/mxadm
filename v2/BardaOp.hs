@@ -4,13 +4,7 @@ import Notci (Notci, body);
 import CmaluOp (CmaluOpP);
 import Data.Bool (bool);
 import Data.Either (Either, either);
-import JicmuTypes (MXID, ErrorCode, NotciId, TkrState);
-
-data TicketKlesi =
-  VerifyTik |
-  ModeratorTik |
-  IncidentTik |
-  TestTik;
+import JicmuTypes (MXID, ErrorCode, NotciId, TkrState, TicketKlesi);
 
 -- | ni'o sa'u ro da poi ke'a ctaipe la'oi .SeCpedu. zo'u da sinxa lo
 -- te tcidu se cpedu pe'a je ke se benji be fu la'oi .Matrix.
