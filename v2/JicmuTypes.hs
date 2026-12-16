@@ -52,7 +52,7 @@ data TkrState = TkrState {
 } deriving (Show, Eq, Read);
 
 data PowerLevels = PowerLevels {
-};
+} deriving (Show, Eq, Read);
 
 -- | ni'o mapti le velcki je se lidne fa lu ga jo da brode de di gi ga
 -- ja cmima di fa lo .orsi be da bei de gi su'o de xi re zo'u ga je da
