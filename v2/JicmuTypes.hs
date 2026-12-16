@@ -30,7 +30,11 @@ data Kumfa = Kumfa {
   kumfaId :: KumfaId
 } deriving (Show, Eq, Read);
 
+data Ticket = Ticket {
+} deriving (Show, Eq, Read);
+
 data TkrState = TkrState {
+  tickets :: [Ticket],
   kumfa :: [Kumfa],
   kumfaKlesi :: [(KumfaId, KumfaId)]
   -- \^ TODO: .i xu la'oi .Graph. zmadu fi le ka ce'u mapti ba'e le
