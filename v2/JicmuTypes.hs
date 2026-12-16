@@ -28,10 +28,9 @@ data Kumfa = Kumfa {
 } deriving (Show, Eq, Read);
 
 data Ticket = Ticket {
-  -- | ni'o va'o lo nu ro da poi ke'a me'oi .ticket. zo'u da srana lo
-  -- pa prenu kei la'o zoi. @sesrana_mxid t@ .zoi. me'oi .MXID. lo co'e
-  -- ja prenu je ke se srana be lo se sinxa be la'oi .@t@.
-  sesrana_mxid :: MXID,
+  -- | ni'o la'o zoi. @sesrana_mxid t@ .zoi. liste lo'i me'oi .MXID. be
+  -- lo co'e ja prenu je ke se srana be lo se sinxa be la'oi .@t@.
+  sesrana_mxid :: [MXID],
   tkp :: KumfaId
 } deriving (Show, Eq, Read);
 
