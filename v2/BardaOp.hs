@@ -2,6 +2,7 @@ module BardaOp where
 
 import Notci (Notci, body);
 import CmaluOp (CmaluOpP);
+import Data.Bool (bool);
 import Data.Either (Either, either);
 import JicmuTypes (MXID, ErrorCode, NotciId, TkrState);
 
@@ -142,7 +143,7 @@ exec' t = either (mapM_ (exec' t . Right . (:[]))) r
   where {
   r :: OpQueue -> IO ();
   r [] = pure ();
-  r (x:xs) = _ x >>= \t -> if t then _ >> r xs else r $ x:xs;
+  r (x:xs) = _ x >>= bool (_ >> r xs) (r $ x:xs);
   -- \^ TODO: .i djica lo nu me'oi .database. ningau pe'a
 };
 
