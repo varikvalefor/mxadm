@@ -31,6 +31,7 @@ data Kumfa = Kumfa {
 } deriving (Show, Eq, Read);
 
 data Ticket = Ticket {
+  sesrana_mxid :: MXID
 } deriving (Show, Eq, Read);
 
 data TkrState = TkrState {
