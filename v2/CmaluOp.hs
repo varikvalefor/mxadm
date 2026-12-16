@@ -12,7 +12,6 @@ import JicmuTypes (
   MXID,
   NotciId,
   KumfaId,
-  ErrorCode,
   TkrState,
   kumfaId,
   kumfa,

@@ -5,7 +5,6 @@ import Notci (Notci);
 import BardaOp (BardaOpP, exec);
 import CmaluOp (CmaluOpP);
 import JicmuTypes (
-  ErrorCode,
   TkrState,
   NotciId,
   KumfaId,

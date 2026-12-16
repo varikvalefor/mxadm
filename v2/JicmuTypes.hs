@@ -16,11 +16,6 @@ type NotciId = String;
 -- tavla kumfa pe'a
 type KumfaId = String;
 
-data ErrorCode =
-  -- | .i mapti lo su'u to'e banzuka lo ka ce'u me'oi .Matrix. vlipa
-  NaCurmi |
-  ErrGeneric String;
-
 -- | ni'o la'oi .'Kumfa'. se ctaipe lo sinxa be lo tavla kumfa pe'a co
 -- me'oi .Matrix.
 data Kumfa = Kumfa {
