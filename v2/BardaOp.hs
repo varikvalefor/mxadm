@@ -98,6 +98,9 @@ data BardaOpP = BardaOpP {
 -- du'u ro de poi ke'a cmima da zo'u co'e ja sarcu fa lo nu de mleca lo
 -- da'i se lidne be de bei da lo ka ma kau detri tu'a ce'u
 type OpQueue = [CmaluOpP];
+-- | ni'o ro da poi ke'a mapti je ctaipe la'oi .@OpQueue@. zo'u ba'e na
+-- jinvi lo du'u ro de poi ke'a cmima da zo'u co'e ja sarcu fa lo nu de
+-- mleca lo da'i se lidne be de bei da lo ka ma kau detri tu'a ce'u
 type Desync = [CmaluOpP];
 
 -- | ni'o sa'u la'oi .@queue@. bixygau pe'a lo barda lo porsi be lo'i
