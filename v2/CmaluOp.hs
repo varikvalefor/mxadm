@@ -51,12 +51,14 @@ data CmaluOpP = CmaluOpP {
   -- | ni'o ga jonai ga je ko'a goi la'o zoi. @sqlId x@ .zoi. du la'oi
   -- .'Nothing'. gi mapti fa lo nu zbasu lo cnino je ke cmene be lo se
   -- sinxa be la'o zoi. @op x@ .zoi. gi ga je ko'a du
-  -- la'o zoi. @'Just' c@ .zoi. gi la'oi .@c@. me'oi .database. cmene lo
-  -- se sinxa be la'o zoi. @op x@ .zoi.
+  -- la'o zoi. @'Just' (c,d)@ .zoi. gi ga je la'oi .@c@.
+  -- me'oi .database. cmene lo se sinxa be la'o zoi. @op x@ .zoi. gi
+  -- la'oi .@d@. detri zo'e ja lo nu ciksi tu'a la'oi .@x@. lo
+  -- me'oi .database.
   --
   -- .i la .varik. cu jinvi le du'u lo cmene cu jai filri'a lo nu mapti
   -- ke na'e ke temci porsi ke'e zukte pe'a tu'a lo se ke co'e ja cpedu
-  sqlId :: Maybe String,
+  sqlId :: Maybe (String, Integer),
   op :: CmaluOp
 } deriving (Show, Eq, Read);
 
@@ -221,7 +223,7 @@ jmOp co = join $ troci <$> temci <*> cninoCmene <*> SQL.open "mxadm.db"
   troci :: Integer -> String -> SQL.Connection -> IO CmaluOpP;
   troci detri cm cn = xuSnadaJmina >>= bool (jmOp co) cnino
   where {
-    cnino = pure CmaluOpP {op = co, sqlId = Just cm};
+    cnino = pure CmaluOpP {op = co, sqlId = Just (cm, detri)};
 
     xuSnadaJmina :: IO Bool;
     xuSnadaJmina = jmn >> fmap null maptis
