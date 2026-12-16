@@ -21,9 +21,6 @@ data ErrorCode =
   NaCurmi |
   ErrGeneric String;
 
-sequin :: IO [Maybe ErrorCode] -> IO (Maybe ErrorCode)
-sequin = _;
-
 -- | ni'o la'oi .'Kumfa'. se ctaipe lo sinxa be lo tavla kumfa pe'a co
 -- me'oi .Matrix.
 data Kumfa = Kumfa {

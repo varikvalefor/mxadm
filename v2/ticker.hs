@@ -9,7 +9,6 @@ import JicmuTypes (
   TkrState,
   NotciId,
   KumfaId,
-  sequin,
   MXID
   );
 import Data.Maybe (
