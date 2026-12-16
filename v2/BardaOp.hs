@@ -72,6 +72,12 @@ data SeCpedu =
   -- | .i rinka lo nu benji zo'e pe lo me'oi .RoboCop. pixra... ge'u
   -- ce'o zo'e pe zoi glibau. Ain't shit. .glibau.
   Thanks |
+  -- | ni'o la'o zoi. @VimcuPe'aBenji m d@ .zoi. mapti lo su'u
+  -- la'oi .@d@. jai rinka lo nu vimcu pe'a lo notci pe la'oi .@m@...
+  -- kei kei je cu jai rinka lo nu benji lo velski be tu'a lo du ja se
+  -- sinxa be la'oi .@d@. lu'u joi tu'a lo du ja se sinxa be la'oi .@m@.
+  -- lo mapti je ke tavla kumfa pe'a
+  VimcuPe'aBenji Notci Notci |
   -- | .i rinka lo nu benji le me'oi .Dazz. pixra
   Brick |
   -- | .i la'oi .Help. jai rinka lo nu benji lo notci je ke jai
@@ -126,6 +132,7 @@ queue theOp = case op theOp of {
   Verify p makcu -> _;
   Hoot -> _;
   Thanks -> _;
+  VimcuPe'aBenji m b -> _;
   Brick -> _;
   Help -> _;
 };
