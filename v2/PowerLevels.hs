@@ -1,6 +1,9 @@
 module PowerLevels where
 import JicmuTypes (MXID);
 
+-- | ni'o sa'u ro da poi ke'a mapti je cu ctaipe la'oi .@PowerLevels@.
+-- zo'u da sinxa lo me zoi zoi. m.room.power_levels .zoi. co'e pe
+-- la'oi .Matrix.
 data PowerLevels = PowerLevels {
   ban :: Int,
   invite :: Int,
