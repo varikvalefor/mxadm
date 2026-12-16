@@ -52,6 +52,7 @@ data TkrState = TkrState {
 } deriving (Show, Eq, Read);
 
 data PowerLevels = PowerLevels {
+  vlipaPrenu :: [(MXID, Int)]
 } deriving (Show, Eq, Read);
 
 -- | ni'o mapti le velcki je se lidne fa lu ga jo da brode de di gi ga
