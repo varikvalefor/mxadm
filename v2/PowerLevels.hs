@@ -26,7 +26,7 @@ powerLevels :: TkrState -> KumfaId -> IO PowerLevels;
 powerLevels t k = kpl t k >>= \pl -> foldl cmb pl <$> powerLevels_db k
   where {
     cmb :: PowerLevels -> PowerLevels -> PowerLevels;
-    cmb k k2 = k2 {mxid = filter (\i -> not $ fst i `elem` map fst (mxid k2)) (mxid k) ++ mxid k2};
+    cmb k j = j {mxid = filter (\i -> not $ fst i `elem` map fst (mxid j)) (mxid k) ++ mxid j};
 };
 
 powerLevels_db :: KumfaId -> IO [PowerLevels];
