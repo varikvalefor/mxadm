@@ -23,4 +23,4 @@ data PowerLevels = PowerLevels {
 } deriving (Show, Eq, Read);
 
 powerLevels :: KumfaId -> IO PowerLevels;
-powerLevels = _;
+powerLevels = \k -> (\pl -> foldl _ _ (pl :: [PowerLevels])) <$> _;
