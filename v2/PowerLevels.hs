@@ -23,7 +23,7 @@ data PowerLevels = PowerLevels {
 } deriving (Show, Eq, Read);
 
 powerLevels :: TkrState -> KumfaId -> IO PowerLevels;
-powerLevels t k = (\pl -> foldl _ _ (pl :: [PowerLevels])) <$> powerLevels_db k;
+powerLevels t k = (\pl -> foldl _ _ (pl)) <$> powerLevels_db k;
 
 powerLevels_db :: KumfaId -> IO [PowerLevels];
 powerLevels_db = _;
