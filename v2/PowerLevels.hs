@@ -33,7 +33,7 @@ powerLevels t k = powerLevels_mx t k >>= \pl -> foldl cmb pl <$> powerLevels_db 
 };
 
 powerLevels_db :: KumfaId -> IO [PowerLevels];
-powerLevels_db k = hierTrace _ k >>= mapM plDb
+powerLevels_db k = _ >>= \k0 -> hierTrace k0 k >>= mapM plDb
   where {
     plDb :: KumfaId -> IO PowerLevels;
     plDb = _;
