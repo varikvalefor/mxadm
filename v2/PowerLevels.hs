@@ -33,7 +33,11 @@ powerLevels t k = kpl t k >>= \pl -> foldl cmb pl <$> powerLevels_db k
 };
 
 powerLevels_db :: KumfaId -> IO [PowerLevels];
-powerLevels_db k = hierTrace _ k >>= mapM _;
+powerLevels_db k = hierTrace _ k >>= mapM plDb
+  where {
+    plDb :: KumfaId -> IO PowerLevels;
+    plDb = _;
+};
 
 -- | ni'o la'o zoi. @hierTrace k j@ .zoi. me'oi .'pure'. lo ckaji be ga
 -- je xi no le ka ro da poi ke'a cmima ce'u zo'u ro de poi ke'a lamji se
