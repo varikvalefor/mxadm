@@ -12,3 +12,9 @@ CREATE TABLE vlipa_mxid (
 	nivlipa INTEGER NOT NULL,
 	PRIMARY KEY (mxid, kumfaId, nivlipa)
 );
+
+CREATE TABLE klesi (
+	sub TEXT NOT NULL,
+	super TEXT NOT NULL,
+	PRIMARY KEY (sub, super)
+);
