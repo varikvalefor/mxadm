@@ -23,7 +23,7 @@ data PowerLevels = PowerLevels {
 } deriving (Show, Eq, Read);
 
 powerLevels :: TkrState -> KumfaId -> IO PowerLevels;
-powerLevels t k = kpl t k >>= \pl -> foldl cmb pl <$> powerLevels_db k
+powerLevels t k = powerLevels_mx t k >>= \pl -> foldl cmb pl <$> powerLevels_db k
   where {
     cmb :: PowerLevels -> PowerLevels -> PowerLevels;
     cmb k j = j {mxid = filter nasebasti (mxid k) ++ mxid j}
@@ -48,8 +48,8 @@ powerLevels_db k = hierTrace _ k >>= mapM plDb
 hierTrace :: KumfaId -> KumfaId -> IO [KumfaId];
 hierTrace = _;
 
--- | ni'o la'o zoi. @kpl t k@ .zoi. ni vlipa kei co'e lo talvla kumfa
--- pe'a je ke se judri be la'oi .@k@... fi'o .indika tu'a lo te spuda
--- be tu'a la'oi .@t@. bei lo me'oi .Matrix. kibyse'u
-kpl :: TkrState -> KumfaId -> IO PowerLevels;
-kpl = _;
+-- | ni'o la'o zoi. @powerLevels_mx t k@ .zoi. ni vlipa kei co'e lo
+-- talvla kumfa pe'a je ke se judri be la'oi .@k@... fi'o .indika tu'a
+-- lo te spuda be tu'a la'oi .@t@. bei lo me'oi .Matrix. kibyse'u
+powerLevels_mx :: TkrState -> KumfaId -> IO PowerLevels;
+powerLevels_mx = _;
