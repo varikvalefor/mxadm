@@ -1,5 +1,5 @@
 module PowerLevels where
-import JicmuTypes (MXID);
+import JicmuTypes (MXID, KumfaId);
 
 -- | ni'o sa'u ro da poi ke'a mapti je cu ctaipe la'oi .@PowerLevels@.
 -- zo'u da sinxa lo me zoi zoi. m.room.power_levels .zoi. co'e pe
@@ -21,3 +21,6 @@ data PowerLevels = PowerLevels {
   -- .i la'oi .@mxid@. mapti la'oi .users. pe lo me'oi .state. co'e
   mxid :: [(MXID, Int)]
 } deriving (Show, Eq, Read);
+
+powerLevels :: KumfaId -> IO PowerLevels;
+powerLevels = _;
