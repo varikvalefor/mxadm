@@ -5,3 +5,10 @@ CREATE TABLE sezuhedji (
 	detri_co_sisti INTEGER,
 	PRIMARY KEY (cmene, detri_co_tolsti)
 );
+
+CREATE TABLE vlipa_mxid (
+	mxid TEXT NOT NULL,
+	kumfaId TEXT NOT NULL,
+	nivlipa INTEGER NOT NULL,
+	PRIMARY KEY (mxid, kumfaId, nivlipa)
+);
