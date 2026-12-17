@@ -28,7 +28,7 @@ powerLevels t k = kpl t k >>= \pl -> foldl cmb pl <$> powerLevels_db k
     cmb :: PowerLevels -> PowerLevels -> PowerLevels;
     cmb k j = j {mxid = filter nasebasti (mxid k) ++ mxid j}
       where {
-        nasebasti = \i -> not $ fst i `elem` map fst (mxid j);
+        nasebasti i = not $ fst i `elem` map fst (mxid j);
     };
 };
 
