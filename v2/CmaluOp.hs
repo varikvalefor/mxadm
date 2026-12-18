@@ -5,6 +5,7 @@ module CmaluOp where
 import Notci (
   Notci
   );
+import TkrState (TkrState(..));
 import Data.Bool (
   bool
   );
@@ -12,10 +13,7 @@ import JicmuTypes (
   MXID,
   NotciId,
   KumfaId,
-  TkrState,
   kumfaId,
-  kumfa,
-  kumfaKlesi,
   cnita
   );
 import Data.Maybe (

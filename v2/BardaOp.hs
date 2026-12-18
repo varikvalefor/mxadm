@@ -3,8 +3,9 @@ module BardaOp where
 import Notci (Notci, body);
 import CmaluOp (CmaluOpP);
 import Data.Bool (bool);
+import TkrState (TkrState(..));
 import Data.Either (Either, either);
-import JicmuTypes (MXID, NotciId, TkrState, TicketKlesi, KumfaId);
+import JicmuTypes (MXID, NotciId, TicketKlesi, KumfaId);
 
 -- | ni'o sa'u ro da poi ke'a ctaipe la'oi .SeCpedu. zo'u da sinxa lo
 -- te tcidu se cpedu pe'a je ke se benji be fu la'oi .Matrix.

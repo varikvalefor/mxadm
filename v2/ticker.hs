@@ -4,8 +4,8 @@
 import Notci (Notci);
 import BardaOp (BardaOpP, exec);
 import CmaluOp (CmaluOpP);
+import TkrState (TkrState(..));
 import JicmuTypes (
-  TkrState,
   NotciId,
   KumfaId,
   MXID

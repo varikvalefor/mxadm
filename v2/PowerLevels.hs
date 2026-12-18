@@ -1,5 +1,6 @@
 module PowerLevels where
-import JicmuTypes (MXID, KumfaId, TkrState);
+import JicmuTypes (MXID, KumfaId);
+import TkrState (TkrState(..));
 
 -- | ni'o sa'u ro da poi ke'a mapti je cu ctaipe la'oi .@PowerLevels@.
 -- zo'u da sinxa lo me zoi zoi. m.room.power_levels .zoi. co'e pe

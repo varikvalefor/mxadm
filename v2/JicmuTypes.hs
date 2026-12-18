@@ -37,20 +37,6 @@ data Ticket = Ticket {
   tkp :: KumfaId
 } deriving (Show, Eq, Read);
 
-data TkrState = TkrState {
-  runId :: String,
-  tickets :: [Ticket],
-  -- \^ TODO: .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
-  kumfa :: [Kumfa],
-  -- \^ TODO: .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
-  kumfaKlesi :: [(KumfaId, KumfaId)]
-  -- \^ TODO: .i xu la'oi .Graph. zmadu fi le ka ce'u mapti ba'e le
-  -- proga  .i xu banzuka le ka ce'u mapti kei lo nu jmina pe'a fi lo'i
-  -- jai sarcu
-  --
-  -- \^ TODO: .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
-} deriving (Show, Eq, Read);
-
 -- | ni'o mapti le velcki je se lidne fa lu ga jo da brode de di gi ga
 -- ja cmima di fa lo .orsi be da bei de gi su'o de xi re zo'u ga je da
 -- de xi re brode di gi de xi re de brode di
