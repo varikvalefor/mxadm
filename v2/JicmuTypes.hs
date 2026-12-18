@@ -40,7 +40,7 @@ data Ticket = Ticket {
 data TkrState = TkrState {
   runId :: String,
   tickets :: [Ticket],
-  -- \^ .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
+  -- \^ TODO: .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
   kumfa :: [Kumfa],
   -- \^ .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
   kumfaKlesi :: [(KumfaId, KumfaId)]
