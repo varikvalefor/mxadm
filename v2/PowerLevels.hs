@@ -35,10 +35,10 @@ powerLevels_dbm t k = uncurry scanPl <$> powerLevels_mx t k <*> plDb k
     scanPl pls plM = foldl (cmbPl plM) pls;
 
     plDb :: KumfaId -> IO [PowerLevels];
-    plDb k = _ >>= \k0 -> hierTrace k0 k >>= mapM plDb
+    plDb k = _ >>= \k0 -> hierTrace k0 k >>= mapM plDb'
       where {
-        plDb :: KumfaId -> IO PowerLevels;
-        plDb = _;
+        plDb' :: KumfaId -> IO PowerLevels;
+        plDb' = _;
     };
 };
 
