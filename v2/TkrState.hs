@@ -8,6 +8,7 @@ data TkrState = TkrState {
   kumfa :: [Kumfa],
   -- \^ TODO: .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
   kumfaTreeRoot :: String,
+  -- \^ TODO: .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
   kumfaKlesi :: [(KumfaId, KumfaId)]
   -- \^ TODO: .i xu la'oi .Graph. zmadu fi le ka ce'u mapti ba'e le
   -- proga  .i xu banzuka le ka ce'u mapti kei lo nu jmina pe'a fi lo'i
