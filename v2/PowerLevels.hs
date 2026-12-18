@@ -67,6 +67,7 @@ cmbPl pl k j = j {mxid = filter nasebasti (mxid k) ++ mxid j}
   where {
     nasebasti i = not (fst i `elem` map fst (mxid j)) || fmap (<= snd i) pl == Just True;
 };
+-- \^ TODO: .i cadga fa lo nu mapti tu'a lo zbasu be lo tavla kumfa pe'a
 
 -- | ni'o la'o zoi. @hierTrace k j@ .zoi. me'oi .'pure'. lo ckaji be ga
 -- je xi no le ka ro da poi ke'a cmima ce'u zo'u ro de poi ke'a lamji se
