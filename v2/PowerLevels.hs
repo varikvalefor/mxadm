@@ -32,7 +32,7 @@ powerLevels_dbm :: TkrState -> KumfaId -> IO PowerLevels;
 powerLevels_dbm t k = uncurry scanPl <$> powerLevels_mx t k <*> plDb k
   where {
     scanPl :: PowerLevels -> Maybe Int -> [PowerLevels] -> PowerLevels;
-    scanPl pls plM = foldl (cmbPl plM) pls;
+    scanPl = flip $ foldl . cmbPl;
 
     plDb :: KumfaId -> IO [PowerLevels];
     plDb k = hierTrace (kumfaTreeRoot t) k >>= mapM plDb'
