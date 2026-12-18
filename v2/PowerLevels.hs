@@ -24,8 +24,11 @@ data PowerLevels = PowerLevels {
 } deriving (Show, Eq, Read);
 
 powerLevels :: TkrState -> KumfaId -> IO PowerLevels;
-powerLevels t k = powerLevels_mx t k >>= \(pls, plM) -> foldl (cmbPl plM) pls <$> plDb k
+powerLevels t k = powerLevels_mx t k >>= uncurry scanPl
   where {
+    scanPl :: PowerLevels -> Maybe Int -> IO PowerLevels;
+    scanPl pls plM = foldl (cmbPl plM) pls <$> plDb k;
+
     plDb :: KumfaId -> IO [PowerLevels];
     plDb k = _ >>= \k0 -> hierTrace k0 k >>= mapM plDb
       where {
