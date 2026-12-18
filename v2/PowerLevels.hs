@@ -31,13 +31,13 @@ powerLevels t k = powerLevels_mx t k >>= \pl -> foldl cmb pl <$> powerLevels_db 
       where {
         nasebasti i = not $ fst i `elem` map fst (mxid j);
     };
-};
 
-powerLevels_db :: KumfaId -> IO [PowerLevels];
-powerLevels_db k = _ >>= \k0 -> hierTrace k0 k >>= mapM plDb
-  where {
-    plDb :: KumfaId -> IO PowerLevels;
-    plDb = _;
+    powerLevels_db :: KumfaId -> IO [PowerLevels];
+    powerLevels_db k = _ >>= \k0 -> hierTrace k0 k >>= mapM plDb
+      where {
+        plDb :: KumfaId -> IO PowerLevels;
+        plDb = _;
+    };
 };
 
 -- | ni'o la'o zoi. @hierTrace k j@ .zoi. me'oi .'pure'. lo ckaji be ga
