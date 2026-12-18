@@ -37,7 +37,7 @@ powerLevels_dbm t k = uncurry scanPl <$> powerLevels_mx t k <*> plDb k
     plDb :: KumfaId -> IO [PowerLevels];
     plDb k = hierTrace (kumfaTreeRoot t) k >>= mapM plDb'
       where {
-	-- \| TODO: .i xu la'oi .Maybe. jai sarcu
+        -- \| TODO: .i xu la'oi .Maybe. jai sarcu
         plDb' :: KumfaId -> IO PowerLevels;
         plDb' = _;
     };
