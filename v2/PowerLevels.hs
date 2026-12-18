@@ -24,6 +24,10 @@ data PowerLevels = PowerLevels {
   mxid :: [(MXID, Int)]
 } deriving (Show, Eq, Read);
 
+-- | ni'o sa'u la'o zoi. @powerLevels_dbm t k@ .zoi. ni vlipa kei datni
+-- be lo se judri be la'oi .@k@. be'o poi lo me'oi .database. cu jai
+-- .indika tu'a ke'a je ku'i poi curmi lo nu lo proga cu me ko'a ningau
+-- pe'a
 powerLevels_dbm :: TkrState -> KumfaId -> IO PowerLevels;
 powerLevels_dbm t k = uncurry scanPl <$> powerLevels_mx t k <*> plDb k
   where {
