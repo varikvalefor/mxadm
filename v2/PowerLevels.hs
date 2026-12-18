@@ -40,6 +40,28 @@ powerLevels t k = powerLevels_mx t k >>= \pl -> foldl cmb pl <$> plDb k
     };
 };
 
+-- | ni'o sa'u la'o zoi. @cmbPl Nothing k1 k2@ .zoi. versiio pe'a
+-- la'oi .@k1@. je cu ckaji le ka ro da poi ke'a me'oi .MXID. co'e pe
+-- la'oi .@k1@. zo'u ga jonai ga je la'oi .@k1@. na jai .indika tu'a lo
+-- me'oi .MXID. pe da gi zo'e pe da ge'u pe ce'u cu du zo'e pe ce'u ge'u
+-- pe la'oi .@k1@. gi zo'e pe da ge'u pe ce'u cu du zo'e pe da ge'u pe
+-- la'oi .@k2@.
+-- .i sa'u la'o zoi. @cmbPl (Just x) k1 k2@ .zoi. versiio pe'a la'oi
+-- .@k1@. je cu ckaji le ka ro da poi ke'a me'oi .MXID. co'e pe
+-- la'oi .@k1@. zo'u ga jonai...
+--
+-- * ga je ga ja...
+--
+--   * la'oi .@k1@. na jai .indika tu'a lo me'oi .MXID. pe da gi
+--   * lo ni vlipa pe da ge'u pe la'oi .@k1@ ja la'oi .@k2@. cu
+--     dubjavmau la'oi .@x@. gi
+--
+-- zo'e pe da ge'u pe ce'u cu du zo'e pe ce'u ge'u pe la'oi .@k1@. gi
+--
+-- zo'e pe da ge'u pe ce'u cu du zo'e pe da ge'u pe la'oi .@k2@.
+cmbPl :: Maybe Int -> PowerLevels -> PowerLevels -> PowerLevels;
+cmbPl = _;
+
 -- | ni'o la'o zoi. @hierTrace k j@ .zoi. me'oi .'pure'. lo ckaji be ga
 -- je xi no le ka ro da poi ke'a cmima ce'u zo'u ro de poi ke'a lamji se
 -- lidne da tu'a ce'u zo'u da cmene lo me'oi .space. poi de cmima pe'a
