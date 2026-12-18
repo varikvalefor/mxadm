@@ -26,12 +26,6 @@ data PowerLevels = PowerLevels {
 powerLevels :: TkrState -> KumfaId -> IO PowerLevels;
 powerLevels t k = powerLevels_mx t k >>= \(pls, plM) -> foldl (cmbPl plM) pls <$> plDb k
   where {
-    cmb :: PowerLevels -> PowerLevels -> PowerLevels;
-    cmb k j = j {mxid = filter nasebasti (mxid k) ++ mxid j}
-      where {
-        nasebasti i = not $ fst i `elem` map fst (mxid j);
-    };
-
     plDb :: KumfaId -> IO [PowerLevels];
     plDb k = _ >>= \k0 -> hierTrace k0 k >>= mapM plDb
       where {
