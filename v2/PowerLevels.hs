@@ -65,7 +65,7 @@ powerLevels_dbm t k = uncurry scanPl <$> powerLevels_mx t k <*> plDb k
 cmbPl :: Maybe Int -> PowerLevels -> PowerLevels -> PowerLevels;
 cmbPl pl k j = j {mxid = filter nasebasti (mxid k) ++ mxid j}
   where {
-    nasebasti i = _ -- not $ fst i `elem` map fst (mxid j);
+    nasebasti i = not (fst i `elem` map fst (mxid j)) || fmap (<= snd i) pl == Just True;
 };
 
 
