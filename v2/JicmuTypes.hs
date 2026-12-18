@@ -47,6 +47,8 @@ data TkrState = TkrState {
   -- \^ TODO: .i xu la'oi .Graph. zmadu fi le ka ce'u mapti ba'e le
   -- proga  .i xu banzuka le ka ce'u mapti kei lo nu jmina pe'a fi lo'i
   -- jai sarcu
+  --
+  -- \^ .i xu mapti fa lo nu muvgau pe'a fi lo me'oi .database.
 } deriving (Show, Eq, Read);
 
 -- | ni'o mapti le velcki je se lidne fa lu ga jo da brode de di gi ga
