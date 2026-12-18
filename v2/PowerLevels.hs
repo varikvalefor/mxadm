@@ -1,4 +1,5 @@
 module PowerLevels where
+import Control.Monad (join);
 import JicmuTypes (MXID, KumfaId);
 import TkrState (TkrState(..));
 
@@ -24,10 +25,10 @@ data PowerLevels = PowerLevels {
 } deriving (Show, Eq, Read);
 
 powerLevels :: TkrState -> KumfaId -> IO PowerLevels;
-powerLevels t k = powerLevels_mx t k >>= uncurry scanPl
+powerLevels t k = uncurry scanPl <$> powerLevels_mx t k <*> plDb k
   where {
-    scanPl :: PowerLevels -> Maybe Int -> IO PowerLevels;
-    scanPl pls plM = foldl (cmbPl plM) pls <$> plDb k;
+    scanPl :: PowerLevels -> Maybe Int -> [PowerLevels] -> PowerLevels;
+    scanPl pls plM = foldl (cmbPl plM) pls;
 
     plDb :: KumfaId -> IO [PowerLevels];
     plDb k = _ >>= \k0 -> hierTrace k0 k >>= mapM plDb
