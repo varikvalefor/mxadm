@@ -58,7 +58,7 @@ powerLevels_dbm t k = uncurry scanPl <$> powerLevels_mx t k <*> plDb k
 --   * lo ni vlipa pe da ge'u pe la'oi .@k1@ ja la'oi .@k2@. cu
 --     dubjavmau la'oi .@x@. gi
 --
--- zo'e pe da ge'u pe ce'u cu du zo'e pe ce'u ge'u pe la'oi .@k1@. gi
+-- * zo'e pe da ge'u pe ce'u cu du zo'e pe ce'u ge'u pe la'oi .@k1@. gi
 --
 -- zo'e pe da ge'u pe ce'u cu du zo'e pe da ge'u pe la'oi .@k2@.
 cmbPl :: Maybe Int -> PowerLevels -> PowerLevels -> PowerLevels;
