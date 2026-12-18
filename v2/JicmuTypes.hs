@@ -38,6 +38,7 @@ data Ticket = Ticket {
 } deriving (Show, Eq, Read);
 
 data TkrState = TkrState {
+  runId :: String,
   tickets :: [Ticket],
   kumfa :: [Kumfa],
   kumfaKlesi :: [(KumfaId, KumfaId)]
