@@ -63,7 +63,8 @@ powerLevels_dbm t k = uncurry scanPl <$> powerLevels_mx t k <*> plDb k
 --
 -- zo'e pe da ge'u pe ce'u cu du zo'e pe da ge'u pe la'oi .@k2@.
 cmbPl :: Maybe Int -> PowerLevels -> PowerLevels -> PowerLevels;
-cmbPl = _;
+cmbPl Nothing = _;
+cmbPl (Just x) = _;
 
 -- | ni'o la'o zoi. @hierTrace k j@ .zoi. me'oi .'pure'. lo ckaji be ga
 -- je xi no le ka ro da poi ke'a cmima ce'u zo'u ro de poi ke'a lamji se
