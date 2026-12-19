@@ -1,6 +1,8 @@
 module TkrState where
 import JicmuTypes (Kumfa, KumfaId, Ticket);
 
+-- | ni'o sa'u la'oi .@TkrState@. ctaipe lo me'oi .state. pe
+-- la'oi .MXADM.
 data TkrState = TkrState {
   runId :: String,
   tickets :: [Ticket],
